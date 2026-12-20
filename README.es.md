@@ -12,24 +12,26 @@ Un tema claro para [Omarchy](https://omarchy.org) con estilo de lápices de colo
 
 ## Diseño
 
-- **Alto contraste** — texto principal 9:1, cursor 13:1 y todos los demás colores de texto al menos 7:1 (WCAG AAA).
-- **Siete colores de sintaxis bien distintos** — palabras clave, funciones, tipos, cadenas, propiedades, números y errores tienen cada uno su propio tono, separados por al menos ΔE 23.
-- **Bordes de neón** — el borde de la ventana activa usa el degradado neón magenta → cian del fondo; las ventanas emergentes, las notificaciones y la pantalla de bloqueo lo siguen.
+- **Alto contraste** — texto principal 9:1, cursor 13:1 y todos los demás colores de texto al menos 7:1 (WCAG AAA), no solo sobre el papel sino sobre cada fondo que lleva texto: la línea del cursor, los bloques de código y barras de estado, y la selección rosa.
+- **Siete colores de sintaxis bien distintos** — palabras clave, funciones, tipos, cadenas, propiedades, números y errores tienen cada uno su propio tono, separados por al menos ΔE 24.
+- **Dieciséis colores de terminal, no ocho** — cada color brillante es el lápiz vecino del dibujo (rosa neón, oro oliva, verde hoja, verde azulado, índigo, ciruela), así el texto en negrita y brillante se distingue.
+- **Bordes de neón** — el borde de la ventana activa usa el degradado neón magenta → cian del fondo; las ventanas emergentes, las notificaciones, los tooltips y la pantalla de bloqueo lo siguen.
+- **Menús sombreados a lápiz** — el menú de Omarchy y el lanzador de aplicaciones marcan la fila elegida con una capa de lápiz rosa en cian de propulsor, y tiñen de rosa el escritorio detrás (`shell.*.toml`).
 
 ![Vista previa del tema](preview.png)
 
 | Uso | Color | Origen en el fondo |
 |---|---|---|
 | Fondo | `#f3e2d8` | papel del boceto |
-| Texto | `#710159` | rosa neón intensificado |
-| Palabras clave | `#6c00be` | violeta neón |
-| Funciones | `#0340b2` | azul ultramar de la ciudad |
-| Propiedades | `#02506c` | cian de los propulsores |
-| Cadenas | `#005536` | menta del brillo iónico |
-| Tipos | `#5e4700` | dorado del atardecer |
-| Números | `#7a3701` | naranja del atardecer |
-| Errores | `#99001f` | rosa neón rojizo |
-| Selección | `#f7d3ea` | capa suave de rosa |
+| Texto | `#670151` | rosa neón intensificado |
+| Palabras clave | `#6401b0` | violeta neón |
+| Funciones | `#013aa8` | azul ultramar de la ciudad |
+| Propiedades | `#024a65` | cian de los propulsores |
+| Cadenas | `#004f32` | menta del brillo iónico |
+| Tipos | `#574103` | dorado del atardecer |
+| Números | `#782d00` | naranja del atardecer |
+| Errores | `#8e021c` | rosa neón rojizo |
+| Selección | `#fed0eb` | capa suave de rosa |
 
 ## Salvapantallas
 

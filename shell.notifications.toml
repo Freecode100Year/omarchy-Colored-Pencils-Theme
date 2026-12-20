@@ -1,0 +1,8 @@
+[notifications]
+# 倒计时条用壁纸的霓虹洋红（3.8:1，非文字）。
+background       = "#f3e2d8"
+background-alpha = 1.0
+text             = "#670151"
+border           = "hyprland.active-border"
+border-alpha     = 1.0
+countdown        = "#c2389f"

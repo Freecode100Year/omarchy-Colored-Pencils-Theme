@@ -12,24 +12,26 @@ A light, hand-drawn colored-pencil theme for [Omarchy](https://omarchy.org). Eve
 
 ## Design
 
-- **High contrast** — body text 9:1, cursor 13:1, every other text color at least 7:1 (WCAG AAA).
-- **Seven distinct syntax colors** — keywords, functions, types, strings, properties, numbers and errors each get their own hue, at least ΔE 23 apart.
-- **Neon borders** — the active window border is the wallpaper's magenta → cyan neon gradient; popups, notifications and the lock screen follow it.
+- **High contrast** — body text 9:1, cursor 13:1, every other text color at least 7:1 (WCAG AAA) — on the paper and on every surface text sits on: the cursor line, code blocks and status bars, and the pink selection.
+- **Seven distinct syntax colors** — keywords, functions, types, strings, properties, numbers and errors each get their own hue, at least ΔE 24 apart.
+- **Sixteen terminal colors, not eight** — each bright color is the neighboring pencil from the drawing (neon rose, olive gold, leaf green, teal, indigo, plum), so bold and bright text stand apart.
+- **Neon borders** — the active window border is the wallpaper's magenta → cyan neon gradient; popups, notifications, tooltips and the lock screen follow it.
+- **Pencil-shaded menus** — the Omarchy menu and app launcher mark the chosen row with a pink pencil wash in thruster cyan, and wash the desktop behind them pink (`shell.*.toml`).
 
 ![Theme preview](preview.png)
 
 | Role | Color | From the wallpaper |
 |---|---|---|
 | Background | `#f3e2d8` | sketch paper |
-| Text | `#710159` | deepened neon pink |
-| Keywords | `#6c00be` | neon violet |
-| Functions | `#0340b2` | city ultramarine |
-| Properties | `#02506c` | thruster cyan |
-| Strings | `#005536` | ion-glow mint |
-| Types | `#5e4700` | sunset gold |
-| Numbers | `#7a3701` | sunset orange |
-| Errors | `#99001f` | neon rose |
-| Selection | `#f7d3ea` | light pink wash |
+| Text | `#670151` | deepened neon pink |
+| Keywords | `#6401b0` | neon violet |
+| Functions | `#013aa8` | city ultramarine |
+| Properties | `#024a65` | thruster cyan |
+| Strings | `#004f32` | ion-glow mint |
+| Types | `#574103` | sunset gold |
+| Numbers | `#782d00` | sunset orange |
+| Errors | `#8e021c` | neon rose |
+| Selection | `#fed0eb` | light pink wash |
 
 ## Screensaver
 

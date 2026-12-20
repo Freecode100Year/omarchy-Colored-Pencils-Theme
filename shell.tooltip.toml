@@ -1,0 +1,7 @@
+[tooltip]
+# 提示框也描上霓虹渐变边，与弹窗、通知一致。
+background       = "#f3e2d8"
+background-alpha = 0.97
+text             = "#670151"
+border           = "hyprland.active-border"
+border-alpha     = 1.0
