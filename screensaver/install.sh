@@ -11,6 +11,10 @@ unit_dir="$HOME/.config/systemd/user"
 
 command -v qs >/dev/null || { echo "Quickshell (qs) is required." >&2; exit 1; }
 
+# Stop a running copy first: Quickshell reloads on file changes and would
+# otherwise load the files half-copied.
+systemctl --user stop colored-pencils-screensaver.service 2>/dev/null || true
+
 mkdir -p "$dest" "$config_dir" "$unit_dir"
 rm -rf "$dest/sprites" "$dest/fonts"
 install -m 644 "$here/shell.qml" "$here/background.jpg" "$dest/"
@@ -38,7 +42,6 @@ jq -n --argjson t "$timeout" --arg p "$previous" \
 install -m 644 "$here/colored-pencils-screensaver.service" "$unit_dir/"
 systemctl --user daemon-reload
 systemctl --user enable --now colored-pencils-screensaver.service
-systemctl --user restart colored-pencils-screensaver.service
 
 echo "Colored Pencils screensaver installed (starts after ${timeout}s idle)."
 echo "Preview it with: CP_SCREENSAVER_PREVIEW=1 qs -p $dest/shell.qml"
