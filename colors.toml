@@ -1,0 +1,38 @@
+# Colored Pencils — 取色自壁纸《赛博朋克离子反重力无人机》彩铅草图
+# 纸：画稿的粉米色纸；墨：壁纸霓虹粉色相（337°）的深玫粉；七色：画里的天青、群青、蓝紫与夕阳色
+# 对比度：正文 9:1，光标 13:1，其余所有文字色 ≥ 7:1（WCAG AAA），配合 34 号字 1.5 米外可读
+mode = "light"
+
+accent = "#02506c"            # 推进环天青（与粉色正文组成画里的霓虹配色）
+selection = "#f7d3ea"         # 粉色轻涂一层（正文压在上面 8.4:1）
+muted = "#683c55"             # 灰玫粉 · 注释
+
+# 边框直接用壁纸霓虹灯管的原色：洋红 → 天青（弹窗、通知、锁屏边框同步）
+hyprland_active_border = "rgba(d64fb9ff) rgba(3bafe7ff) 45deg"
+hyprland_inactive_border = "rgba(683c5599)"
+
+background = "#f3e2d8"        # 画稿纸
+dark_background = "#ecd6cb"   # 纸上淡淡的阴影
+darker_background = "#e2cbbf" # 设计图卡片的旧纸色
+lighter_background = "#eedad0"# 纸面铺调
+
+foreground = "#710159"        # 深玫粉 · 正文（9:1）
+dark_foreground = "#7e2767"   # 玫粉 · 标点/次要（7:1）
+light_foreground = "#590046"  # 浓玫粉（11:1）
+bright_foreground = "#420034" # 最深的玫粉 · 光标（13:1）
+
+red = "#99001f"               # 霓虹玫红偏朱 · 错误
+yellow = "#5e4700"            # 夕阳金 · 类型/类
+green = "#005536"             # 离子光的薄荷青 · 字符串
+cyan = "#02506c"              # 推进环天青 · 属性/参数
+blue = "#0340b2"              # 城市群青 · 函数
+magenta = "#6c00be"           # 霓虹蓝紫 · 关键字（洋红已让给正文）
+orange = "#7a3701"            # 夕阳橙 · 数字/布尔
+brown = "#644045"             # 旧纸边的灰褐
+
+bright_red = "#98012e"
+bright_yellow = "#614502"     # 常量
+bright_green = "#02553d"
+bright_cyan = "#005167"       # 正则
+bright_blue = "#014895"       # 运算符
+bright_magenta = "#6301c8"    # 关键字
