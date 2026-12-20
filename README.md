@@ -44,6 +44,7 @@ A matching screensaver: the drone lock-screen artwork with a live clock, date, b
 - Preview (any input closes it): `CP_SCREENSAVER_PREVIEW=1 qs -p ~/.local/share/colored-pencils-screensaver/shell.qml`
 - Uninstall: `~/.config/omarchy/themes/colored-pencils-theme/screensaver/uninstall.sh`
 - Weather comes from wttr.in for the location Omarchy's weather is set to.
+- Drawn like the artwork: colored-pencil clock digits (`screensaver/tools/render-clock.py`), the artwork's own pencil icons, and Kalam handwriting. Song titles in Chinese or Japanese fall back to the system Hei font. Kalam and Tomorrow are SIL OFL fonts, bundled in `screensaver/fonts/`.
 
 ## Recommended extras
 

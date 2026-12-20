@@ -43,7 +43,7 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 - 预览（任意输入即关闭）：`CP_SCREENSAVER_PREVIEW=1 qs -p ~/.local/share/colored-pencils-screensaver/shell.qml`
 - 卸载：`~/.config/omarchy/themes/colored-pencils-theme/screensaver/uninstall.sh`
-- 天气来自 wttr.in，地点沿用 Omarchy 天气的设置。
+- 画法和插画一致：彩铅风格的时钟数字（`screensaver/tools/render-clock.py`）、插画原有的铅笔图标、Kalam 手写体。中文、日文歌名用系统黑体显示。Kalam 和 Tomorrow 是 SIL OFL 字体，随附在 `screensaver/fonts/`。
 
 ## 推荐搭配
 

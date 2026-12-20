@@ -44,6 +44,7 @@ Un salvapantallas a juego: la ilustración del dron de la pantalla de bloqueo co
 - Vista previa (cualquier entrada la cierra): `CP_SCREENSAVER_PREVIEW=1 qs -p ~/.local/share/colored-pencils-screensaver/shell.qml`
 - Desinstalar: `~/.config/omarchy/themes/colored-pencils-theme/screensaver/uninstall.sh`
 - El clima viene de wttr.in para la ubicación configurada en el clima de Omarchy.
+- Dibujado como la ilustración: dígitos del reloj a lápiz de color (`screensaver/tools/render-clock.py`), los propios iconos a lápiz de la ilustración y la letra manuscrita Kalam. Los títulos de canciones en chino o japonés usan la fuente Hei del sistema. Kalam y Tomorrow son fuentes SIL OFL incluidas en `screensaver/fonts/`.
 
 ## Complementos recomendados
 

@@ -12,7 +12,9 @@ unit_dir="$HOME/.config/systemd/user"
 command -v qs >/dev/null || { echo "Quickshell (qs) is required." >&2; exit 1; }
 
 mkdir -p "$dest" "$config_dir" "$unit_dir"
+rm -rf "$dest/sprites" "$dest/fonts"
 install -m 644 "$here/shell.qml" "$here/background.jpg" "$dest/"
+cp -r "$here/sprites" "$here/fonts" "$dest/"
 
 # Take over Omarchy's screensaver timeout, then switch Omarchy's own off so
 # the two never draw at once. The previous value is kept for uninstall.sh.
