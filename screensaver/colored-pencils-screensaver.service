@@ -1,0 +1,12 @@
+[Unit]
+Description=Colored Pencils screensaver for Omarchy
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/qs -p %h/.local/share/colored-pencils-screensaver/shell.qml
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

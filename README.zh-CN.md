@@ -31,6 +31,20 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 | 错误 | `#99001f` | 霓虹玫红 |
 | 选中 | `#f7d3ea` | 粉色轻涂 |
 
+## 屏幕保护程序
+
+![屏幕保护程序](screensaver/preview.jpg)
+
+配套的屏保：无人机锁屏插画，加上实时的时钟、日期、电量、网络、天气和正在播放的音乐卡片。它替换 Omarchy 自带的字符画屏保，沿用原来的空闲时间；播放视频时不会触发；不改动 Omarchy 的锁屏。
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/screensaver/install.sh
+```
+
+- 预览（任意输入即关闭）：`CP_SCREENSAVER_PREVIEW=1 qs -p ~/.local/share/colored-pencils-screensaver/shell.qml`
+- 卸载：`~/.config/omarchy/themes/colored-pencils-theme/screensaver/uninstall.sh`
+- 天气来自 wttr.in，地点沿用 Omarchy 天气的设置。
+
 ## 推荐搭配
 
 **字体**：中文和英文统一用思源黑体等宽版。
@@ -63,3 +77,5 @@ style = "yellow"
 
 1. `1-ion-drone-sketch.jpg`：彩铅草图
 2. `2-ion-drone-blueprint.jpg`：设计图卡片
+
+屏保插画同样由作者用 AI 生成，画里原有的时钟、日期、状态和音乐文字已擦除，改为实时绘制。

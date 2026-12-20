@@ -31,6 +31,20 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 | エラー | `#99001f` | ネオンローズ |
 | 選択範囲 | `#f7d3ea` | 淡いピンクの塗り |
 
+## スクリーンセーバー
+
+![スクリーンセーバー](screensaver/preview.jpg)
+
+テーマに合わせたスクリーンセーバーです。ドローンのロック画面イラストに、リアルタイムの時計、日付、バッテリー、Wi-Fi、天気、再生中の音楽カードを重ねます。Omarchy 標準の ASCII スクリーンセーバーを置き換えてアイドル時間を引き継ぎ、動画の再生中は起動せず、Omarchy のロック画面には手を加えません。
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/screensaver/install.sh
+```
+
+- プレビュー（何か入力すると閉じます）: `CP_SCREENSAVER_PREVIEW=1 qs -p ~/.local/share/colored-pencils-screensaver/shell.qml`
+- アンインストール: `~/.config/omarchy/themes/colored-pencils-theme/screensaver/uninstall.sh`
+- 天気は Omarchy の天気で設定した場所について wttr.in から取得します。
+
 ## おすすめの組み合わせ
 
 **フォント** — 欧文も CJK も同じゴシック体（黒体）でそろえます。
@@ -63,3 +77,5 @@ style = "yellow"
 
 1. `1-ion-drone-sketch.jpg` — 色鉛筆スケッチ
 2. `2-ion-drone-blueprint.jpg` — 設計図カード
+
+スクリーンセーバーのイラストも作者が AI で生成したものです。描き込まれていた時計、日付、ステータス、音楽の文字は消し、リアルタイムで描画しています。

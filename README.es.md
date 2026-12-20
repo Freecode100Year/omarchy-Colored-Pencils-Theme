@@ -31,6 +31,20 @@ Un tema claro para [Omarchy](https://omarchy.org) con estilo de lápices de colo
 | Errores | `#99001f` | rosa neón rojizo |
 | Selección | `#f7d3ea` | capa suave de rosa |
 
+## Salvapantallas
+
+![Salvapantallas](screensaver/preview.jpg)
+
+Un salvapantallas a juego: la ilustración del dron de la pantalla de bloqueo con reloj, fecha, batería, Wi-Fi, clima y tarjeta de reproducción en vivo. Sustituye al salvapantallas ASCII de Omarchy y conserva su tiempo de inactividad, espera mientras se reproduce un vídeo y no toca la pantalla de bloqueo de Omarchy.
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/screensaver/install.sh
+```
+
+- Vista previa (cualquier entrada la cierra): `CP_SCREENSAVER_PREVIEW=1 qs -p ~/.local/share/colored-pencils-screensaver/shell.qml`
+- Desinstalar: `~/.config/omarchy/themes/colored-pencils-theme/screensaver/uninstall.sh`
+- El clima viene de wttr.in para la ubicación configurada en el clima de Omarchy.
+
 ## Complementos recomendados
 
 **Fuente** — una sola tipografía sans serif (Hei) para texto latino y CJK:
@@ -63,3 +77,5 @@ Los dos fondos de 2560×1600 fueron generados con IA por el autor y redimensiona
 
 1. `1-ion-drone-sketch.jpg` — boceto a lápiz de color
 2. `2-ion-drone-blueprint.jpg` — tarjeta de plano técnico
+
+La ilustración del salvapantallas también la generó el autor con IA; se borraron el reloj, la fecha, el estado y la música para dibujarlos en vivo.
