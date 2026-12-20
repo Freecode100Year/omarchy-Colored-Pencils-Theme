@@ -1,0 +1,13 @@
+[polkit]
+# 输入管理员密码的弹窗：纸色卡片 + 霓虹渐变边，背后蒙淡粉（与菜单、启动器一致）；
+# 锁形图标和选中文字用推进环天青，出错时用霓虹玫红（都 ≥ 7:1）。
+background       = "#f3e2d8"
+background-alpha = 1.0
+text             = "#670151"
+text-error       = "#8e021c"
+border           = "hyprland.active-border"
+border-error     = "#8e021c"
+border-alpha     = 1.0
+scrim            = "#fed0eb"
+scrim-alpha      = 0.45
+accent           = "#024a65"

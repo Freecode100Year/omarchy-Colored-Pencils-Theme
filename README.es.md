@@ -16,7 +16,7 @@ Un tema claro para [Omarchy](https://omarchy.org) con estilo de lápices de colo
 - **Siete colores de sintaxis bien distintos** — palabras clave, funciones, tipos, cadenas, propiedades, números y errores tienen cada uno su propio tono, separados por al menos ΔE 24.
 - **Dieciséis colores de terminal, no ocho** — cada color brillante es el lápiz vecino del dibujo (rosa neón, oro oliva, verde hoja, verde azulado, índigo, ciruela), así el texto en negrita y brillante se distingue.
 - **Bordes de neón** — el borde de la ventana activa usa el degradado neón magenta → cian del fondo; las ventanas emergentes, las notificaciones, los tooltips y la pantalla de bloqueo lo siguen.
-- **Menús sombreados a lápiz** — el menú de Omarchy y el lanzador de aplicaciones marcan la fila elegida con una capa de lápiz rosa en cian de propulsor, y tiñen de rosa el escritorio detrás (`shell.*.toml`).
+- **Menús sombreados a lápiz** — el menú de Omarchy y el lanzador de aplicaciones marcan la fila elegida con una capa de lápiz rosa en cian de propulsor, y tiñen de rosa el escritorio detrás; la ventana de contraseña (polkit) recibe el mismo velo rosa y borde neón (`shell.*.toml`).
 
 ![Vista previa del tema](preview.png)
 

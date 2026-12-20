@@ -16,7 +16,7 @@ A light, hand-drawn colored-pencil theme for [Omarchy](https://omarchy.org). Eve
 - **Seven distinct syntax colors** — keywords, functions, types, strings, properties, numbers and errors each get their own hue, at least ΔE 24 apart.
 - **Sixteen terminal colors, not eight** — each bright color is the neighboring pencil from the drawing (neon rose, olive gold, leaf green, teal, indigo, plum), so bold and bright text stand apart.
 - **Neon borders** — the active window border is the wallpaper's magenta → cyan neon gradient; popups, notifications, tooltips and the lock screen follow it.
-- **Pencil-shaded menus** — the Omarchy menu and app launcher mark the chosen row with a pink pencil wash in thruster cyan, and wash the desktop behind them pink (`shell.*.toml`).
+- **Pencil-shaded menus** — the Omarchy menu and app launcher mark the chosen row with a pink pencil wash in thruster cyan, and wash the desktop behind them pink; the password prompt (polkit) gets the same pink wash and neon border (`shell.*.toml`).
 
 ![Theme preview](preview.png)
 
