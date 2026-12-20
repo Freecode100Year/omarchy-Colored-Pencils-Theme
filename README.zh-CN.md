@@ -1,0 +1,65 @@
+# Colored Pencils — Omarchy 主题
+
+[English](README.md) · [Español](README.es.md) · **简体中文** · [日本語](README.ja.md)
+
+![Colored Pencils 桌面壁纸](backgrounds/1-ion-drone-sketch.jpg)
+
+```bash
+omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils-Theme
+```
+
+彩铅手绘风格的 [Omarchy](https://omarchy.org) 浅色主题。所有颜色都取自随附的壁纸《赛博朋克离子反重力无人机》彩铅草图：粉米色画纸、深玫粉墨线，加上画里的天青、群青、蓝紫和夕阳色。
+
+## 设计
+
+- **高对比度**：正文 9:1，光标 13:1，其余所有文字色不低于 7:1（WCAG AAA）。
+- **七种语法色分明**：关键字、函数、类型、字符串、属性、数字、错误各用一种色相，彼此色差 ΔE 不低于 23。
+- **霓虹边框**：当前窗口边框是壁纸霓虹灯管的洋红 → 天青渐变，弹窗、通知和锁屏同步。
+
+![主题预览](preview.png)
+
+| 用途 | 颜色 | 壁纸里的来源 |
+|---|---|---|
+| 背景 | `#f3e2d8` | 画稿纸 |
+| 正文 | `#710159` | 霓虹粉压深 |
+| 关键字 | `#6c00be` | 霓虹蓝紫 |
+| 函数 | `#0340b2` | 城市群青 |
+| 属性 | `#02506c` | 推进环天青 |
+| 字符串 | `#005536` | 离子光薄荷青 |
+| 类型 | `#5e4700` | 夕阳金 |
+| 数字 | `#7a3701` | 夕阳橙 |
+| 错误 | `#99001f` | 霓虹玫红 |
+| 选中 | `#f7d3ea` | 粉色轻涂 |
+
+## 推荐搭配
+
+**字体**：中文和英文统一用思源黑体等宽版。
+
+```bash
+omarchy font set "Noto Sans Mono CJK SC"
+```
+
+**Starship 提示符**：使用终端色名，自动跟随主题。
+
+```toml
+[character]
+success_symbol = "[❯](bold purple)"
+error_symbol = "[✗](bold red)"
+
+[directory]
+style = "bold blue"
+repo_root_style = "bold purple"
+
+[git_branch]
+style = "italic cyan"
+
+[git_status]
+style = "yellow"
+```
+
+## 壁纸
+
+两张 2560×1600 壁纸由作者用 AI 生成，并用内容感知缩放铺满 16:10 屏幕，画面没有裁切。
+
+1. `1-ion-drone-sketch.jpg`：彩铅草图
+2. `2-ion-drone-blueprint.jpg`：设计图卡片
