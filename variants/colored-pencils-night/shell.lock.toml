@@ -1,0 +1,13 @@
+[lock]
+# 密码框：夜色纸卡片 + 霓虹渐变边；选中的文字垫粉色，占位字用灰玫粉（7:1）。
+background       = "#211a3c"
+background-alpha = 0.9
+text             = "#f9cce9"
+placeholder      = "#c4afd4"
+text-error       = "#f79eaa"
+border           = "hyprland.active-border"
+border-active    = "hyprland.active-border"
+border-error     = "#f79eaa"
+border-alpha     = 1.0
+selection        = "#3e1d4a"
+selection-alpha  = 1.0

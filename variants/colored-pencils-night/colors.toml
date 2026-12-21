@@ -1,0 +1,40 @@
+# Colored Pencils Night — 同一组彩铅画，画在深靛蓝的夜色纸上
+# 纸：夜间壁纸的深靛（#211a3c，取自城市夜空，不用黑色）；墨：霓虹洋红彩铅提亮成的淡玫粉
+# 七色：画里的推进环天青、城市群青、霓虹蓝紫与夕阳色，按色相提亮到足够对比度
+# 对比度：正文 10:1，光标 13:1，其余所有文字色 ≥ 7:1（WCAG AAA），
+# 在纸、光标行、代码块/状态栏、粉色选区四种底色上都成立。由 tools/make-night-palette.py 计算。
+mode = "dark"
+
+accent = "#54c2f1"            # 推进环天青
+selection = "#3e1d4a"         # 粉色彩铅在靛蓝纸上轻涂一层
+muted = "#c4afd4"             # 灰紫 · 注释
+
+# 边框和浅色版一样用壁纸霓虹灯管的原色：洋红 → 天青
+hyprland_active_border = "rgba(d64fb9ff) rgba(3bafe7ff) 45deg"
+hyprland_inactive_border = "rgba(c4afd466)"
+
+background = "#211a3c"        # 夜色纸
+dark_background = "#1c1634"   # 纸上更深的阴影 · 代码块、状态栏
+darker_background = "#171129" # 卡片
+lighter_background = "#2a2149" # 光标行
+
+foreground = "#f9cce9"        # 淡玫粉 · 正文（10:1）
+dark_foreground = "#e4a2d0"   # 玫粉 · 标点/次要（7:1）
+light_foreground = "#fcd9ed"  # 更淡的玫粉（11:1）
+bright_foreground = "#fef2f9" # 近乎白的粉 · 光标（13:1）
+
+red = "#f79eaa"               # 霓虹玫红 · 错误
+yellow = "#e7ad25"            # 夕阳金 · 类型/类
+green = "#2cce98"             # 离子光的薄荷青 · 字符串
+cyan = "#25c7e7"              # 推进环天青 · 属性/参数
+blue = "#95b7f9"              # 城市群青 · 函数
+magenta = "#d6a3f8"           # 霓虹蓝紫 · 关键字
+orange = "#f4a37a"            # 夕阳橙 · 数字/布尔
+brown = "#d3afa3"             # 旧纸边的灰褐
+
+bright_red = "#f79cba"        # 霓虹玫瑰
+bright_yellow = "#c7b91c"     # 橄榄金 · 常量
+bright_green = "#41d059"      # 叶绿
+bright_cyan = "#1dccbd"       # 青绿 · 正则
+bright_blue = "#b0b0fb"       # 靛蓝 · 运算符
+bright_magenta = "#ed98f4"    # 紫红

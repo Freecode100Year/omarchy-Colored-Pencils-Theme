@@ -1,0 +1,170 @@
+#!/bin/bash
+# colored-pencils-screensaver: manage the Colored Pencils screensaver.
+#
+#   colored-pencils-screensaver status            Is it running, and with which settings
+#   colored-pencils-screensaver enable            Start it now and at every login (takes over from Omarchy's)
+#   colored-pencils-screensaver disable           Stop it and give Omarchy its own screensaver back
+#   colored-pencils-screensaver preview           Show it now (a key or a click ends the preview)
+#   colored-pencils-screensaver get [key]         Print one setting, or all of them
+#   colored-pencils-screensaver set <key> <value> Change a setting (applied live, no restart)
+#   colored-pencils-screensaver reset [key]       Back to the default, for one setting or all
+#   colored-pencils-screensaver keys              List every setting with its default
+#   colored-pencils-screensaver uninstall [-y]    Remove it completely
+set -euo pipefail
+
+app_dir="$HOME/.local/share/colored-pencils-screensaver"
+config_dir="$HOME/.config/colored-pencils-screensaver"
+config="$config_dir/config.json"
+shell_json="$HOME/.config/omarchy/shell.json"
+unit=colored-pencils-screensaver.service
+
+# key|type|default|description
+keys=(
+  "timeout|int|150|Seconds of inactivity before it appears"
+  "clock|enum:12h,24h|12h|Clock format"
+  "showDate|bool|true|Show the date under the clock"
+  "showBattery|bool|true|Show the battery level (hidden anyway without a battery)"
+  "showNetwork|bool|true|Show the Wi-Fi state"
+  "weather|bool|true|Fetch the weather from wttr.in (false: never contact it, hide the row)"
+  "weatherLocation|string||City for the weather; empty uses omarchy-weather-location"
+  "weatherUnits|enum:metric,imperial|metric|Weather units"
+  "weatherRefreshMinutes|int|30|Minutes between weather updates (at least 10)"
+  "showMedia|bool|true|Show the now-playing card"
+  "mediaControls|bool|true|While music plays, keep it up on input so the pencil buttons work"
+  "wakeSeconds|int|6|Seconds of quiet before it gives way after being woken for the controls"
+)
+
+die() { echo "colored-pencils-screensaver: $*" >&2; exit 1; }
+need() { command -v "$1" >/dev/null || die "$1 is required"; }
+
+key_line() {
+  local k
+  for k in "${keys[@]}"; do [[ ${k%%|*} == "$1" ]] && { echo "$k"; return 0; }; done
+  return 1
+}
+
+ensure_config() {
+  mkdir -p "$config_dir"
+  [[ -s $config ]] && jq -e 'type == "object"' "$config" >/dev/null 2>&1 || echo '{}' >"$config"
+}
+
+# Write config.json through a temporary file so a failure never leaves it half written.
+write_config() {
+  local tmp
+  tmp=$(mktemp "$config.XXXXXX")
+  if jq "$@" "$config" >"$tmp"; then mv "$tmp" "$config"; else rm -f "$tmp"; die "could not update $config"; fi
+}
+
+omarchy_timeout() {
+  [[ -f $shell_json ]] || return 0
+  local tmp
+  tmp=$(mktemp "$shell_json.XXXXXX")
+  if jq --argjson t "$1" '.idle.screensaver = $t' "$shell_json" >"$tmp"; then mv "$tmp" "$shell_json"; else rm -f "$tmp"; fi
+}
+
+cmd=${1:-status}
+[[ $# -gt 0 ]] && shift
+
+case $cmd in
+  status)
+    need jq
+    ensure_config
+    state=$(systemctl --user is-active "$unit" 2>/dev/null || true)
+    enabled=$(systemctl --user is-enabled "$unit" 2>/dev/null || true)
+    echo "Service:  ${state:-unknown} (${enabled:-not installed})"
+    [[ -f $HOME/.local/state/omarchy/toggles/screensaver-off ]] && echo "Omarchy's screensaver toggle is OFF, so it will not appear."
+    echo "Config:   $config"
+    for k in "${keys[@]}"; do
+      IFS='|' read -r name _ default _ <<<"$k"
+      printf '  %-22s %s\n' "$name" "$(jq -r --arg k "$name" --arg d "$default" 'if has($k) then .[$k] | tostring else "\($d) (default)" end' "$config")"
+    done
+    ;;
+  enable)
+    need jq
+    ensure_config
+    if [[ -f $shell_json ]]; then
+      current=$(jq -r '.idle.screensaver // empty' "$shell_json")
+      if [[ -n $current && $current != 0 ]]; then
+        write_config --argjson p "$current" '.omarchyScreensaver = $p | (if has("timeout") then . else .timeout = $p end)'
+      fi
+      omarchy_timeout 0
+    fi
+    systemctl --user enable --now "$unit"
+    echo "Enabled: it appears after $(jq -r '.timeout // 150' "$config")s of inactivity."
+    ;;
+  disable)
+    need jq
+    ensure_config
+    systemctl --user disable --now "$unit" 2>/dev/null || true
+    omarchy_timeout "$(jq -r '.omarchyScreensaver // .timeout // 150' "$config")"
+    echo "Disabled; Omarchy's own screensaver is back on. Settings are kept."
+    ;;
+  preview)
+    need qs
+    [[ -f $app_dir/shell.qml ]] || die "not installed in $app_dir"
+    CP_SCREENSAVER_PREVIEW=1 exec qs -p "$app_dir/shell.qml"
+    ;;
+  get)
+    need jq
+    ensure_config
+    if [[ $# -eq 0 ]]; then jq . "$config"; else
+      line=$(key_line "$1") || die "unknown setting '$1' (see: colored-pencils-screensaver keys)"
+      IFS='|' read -r _ _ default _ <<<"$line"
+      jq -r --arg k "$1" --arg d "$default" 'if has($k) then .[$k] | tostring else $d end' "$config"
+    fi
+    ;;
+  set)
+    need jq
+    [[ $# -eq 2 ]] || die "usage: colored-pencils-screensaver set <key> <value>"
+    line=$(key_line "$1") || die "unknown setting '$1' (see: colored-pencils-screensaver keys)"
+    IFS='|' read -r name type _ _ <<<"$line"
+    value=$2
+    case $type in
+      bool)
+        case ${value,,} in
+          true | on | yes | 1) json=true ;;
+          false | off | no | 0) json=false ;;
+          *) die "$name takes true or false" ;;
+        esac ;;
+      int)
+        [[ $value =~ ^[0-9]+$ && $value -gt 0 ]] || die "$name takes a whole number of seconds/minutes"
+        json=$value ;;
+      enum:*)
+        allowed=${type#enum:}
+        [[ ",$allowed," == *",$value,"* ]] || die "$name takes one of: ${allowed//,/, }"
+        json=$(jq -n --arg v "$value" '$v') ;;
+      string) json=$(jq -n --arg v "$value" '$v') ;;
+    esac
+    ensure_config
+    write_config --arg k "$name" --argjson v "$json" '.[$k] = $v'
+    echo "$name = $value"
+    ;;
+  reset)
+    need jq
+    ensure_config
+    if [[ $# -eq 0 ]]; then
+      write_config '{omarchyScreensaver} | with_entries(select(.value != null))'
+      echo "All settings are back to their defaults."
+    else
+      key_line "$1" >/dev/null || die "unknown setting '$1'"
+      write_config --arg k "$1" 'del(.[$k])'
+      echo "$1 is back to its default."
+    fi
+    ;;
+  keys)
+    for k in "${keys[@]}"; do
+      IFS='|' read -r name type default desc <<<"$k"
+      printf '%-22s %-24s default %-8s %s\n' "$name" "${type#enum:}" "${default:-\"\"}" "$desc"
+    done
+    ;;
+  uninstall)
+    [[ -x $app_dir/uninstall.sh ]] || die "uninstall.sh is missing from $app_dir"
+    exec "$app_dir/uninstall.sh" "$@"
+    ;;
+  -h | --help | help)
+    sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "$0"
+    ;;
+  *)
+    die "unknown command '$cmd' (try: colored-pencils-screensaver help)"
+    ;;
+esac

@@ -1,0 +1,23 @@
+#!/bin/bash
+# Omarchy theme-set hook from the Colored Pencils theme's extras.
+# Points ~/.local/share/colored-pencils-extras/current at the light or night
+# colors while a Colored Pencils theme is current, and at empty files for any
+# other theme, then reloads running tmux servers. $1 is the theme slug.
+set -u
+dir="$HOME/.local/share/colored-pencils-extras"
+[[ -d $dir ]] || exit 0
+theme="${1:-$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null)}"
+case $theme in
+  colored-pencils-night) variant=night ;;
+  colored-pencils*) variant=light ;;
+  *) variant=none ;;
+esac
+ln -sfn "$variant" "$dir/current"
+if [[ -f $dir/items ]] && grep -qx tmux "$dir/items" && command -v tmux >/dev/null; then
+  conf="${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"
+  [[ -f $conf ]] || conf="$HOME/.tmux.conf"
+  for sock in "${TMUX_TMPDIR:-/tmp}/tmux-$(id -u)"/*; do
+    [[ -S $sock ]] && tmux -S "$sock" source-file "$conf" 2>/dev/null
+  done
+fi
+exit 0
