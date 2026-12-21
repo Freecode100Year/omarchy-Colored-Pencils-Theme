@@ -8,7 +8,7 @@
 omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils-Theme
 ```
 
-彩铅手绘风格的 [Omarchy](https://omarchy.org) 浅色主题。所有颜色都取自随附的壁纸《赛博朋克离子反重力无人机》彩铅草图：粉米色画纸、深玫粉墨线，加上画里的天青、群青、蓝紫和夕阳色。
+彩铅手绘风格的 [Omarchy](https://omarchy.org) 浅色主题。所有颜色都取自第一张壁纸《赛博朋克离子反重力无人机》彩铅草图：粉米色画纸、深玫粉墨线，加上画里的天青、群青、蓝紫和夕阳色。
 
 ## 设计
 
@@ -75,9 +75,11 @@ style = "yellow"
 
 ## 壁纸
 
-两张 2560×1600 壁纸由作者用 AI 生成，并用内容感知缩放铺满 16:10 屏幕，画面没有裁切。
+四张 2560×1600 壁纸都由作者用 AI 生成，并用内容感知缩放铺满 16:10 屏幕，画面没有裁切。
 
 1. `1-ion-drone-sketch.jpg`：彩铅草图
 2. `2-ion-drone-blueprint.jpg`：设计图卡片
+3. `3-nuclear-submarine-blueprint.jpg`：彩铅深海核潜艇技术蓝图
+4. `4-anti-gravity-drone-concept.jpg`：彩铅反重力无人机概念图
 
 屏保插画同样由作者用 AI 生成，画里原有的时钟、日期、状态和音乐文字已擦除，改为实时绘制。
