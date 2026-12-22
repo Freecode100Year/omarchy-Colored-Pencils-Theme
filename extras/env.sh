@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Sourced from ~/.bashrc by the Colored Pencils extras. The desktop-wide
 # variables (fzf, lazygit) come from ~/.config/uwsm/env.d/60-colored-pencils-extras;
 # they are repeated here so terminals opened before the next login get them too.
