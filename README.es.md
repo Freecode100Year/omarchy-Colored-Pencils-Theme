@@ -14,7 +14,7 @@ Qué hay en este repositorio:
 
 | Parte | Qué es | Dónde |
 |---|---|---|
-| **Colored Pencils** | El tema: paleta, seis fondos, estilo del shell | `colors.toml`, `backgrounds/`, `shell.*.toml` |
+| **Colored Pencils** | El tema: paleta, ocho fondos, estilo del shell | `colors.toml`, `backgrounds/`, `shell.*.toml` |
 | **Colored Pencils Night** | Variante oscura: los mismos dibujos sobre papel índigo profundo | `variants/colored-pencils-night/` |
 | **Salvapantallas** | El dibujo del dron con reloj, tiempo y controles de música | `screensaver/` |
 | **Extras** | Colores a juego para fzf, lazygit, tmux y bat | `extras/` |
@@ -72,7 +72,7 @@ Al cambiar de tema, Omarchy convierte `colors.toml` en los colores de cada aplic
 
 ## Colored Pencils Night
 
-La variante oscura no invierte el tema: conserva el rosa, el celeste y el azul violeta de los lápices como acentos. Los seis fondos se redibujan como lápiz neón sobre papel índigo profundo (solo se invierte la luminosidad, así cada lápiz conserva su tono) y la paleta se volvió a calcular para los mismos objetivos de contraste sobre el papel oscuro.
+La variante oscura no invierte el tema: conserva el rosa, el celeste y el azul violeta de los lápices como acentos. Los ocho fondos se redibujan como lápiz neón sobre papel índigo profundo (solo se invierte la luminosidad, así cada lápiz conserva su tono) y la paleta se volvió a calcular para los mismos objetivos de contraste sobre el papel oscuro.
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/variants/install-night.sh            # instalar y cambiar a ella
@@ -175,7 +175,7 @@ Cada script de instalación comprueba lo que necesita antes de cambiar nada, hac
 
 ## Fondos de pantalla
 
-Los seis fondos de 2560×1600 los generó el autor con IA y se redimensionaron según el contenido para llenar pantallas 16:10 sin recortar ni aplastar el dibujo ni sus letras. Se cambian con Super + Ctrl + Espacio.
+Los ocho fondos de 2560×1600 los generó el autor con IA y se redimensionaron según el contenido para llenar pantallas 16:10 sin recortar ni aplastar el dibujo ni sus letras. Se cambian con Super + Ctrl + Espacio.
 
 | | Colored Pencils | Colored Pencils Night | Ideal para |
 |---|---|---|---|
@@ -185,6 +185,8 @@ Los seis fondos de 2560×1600 los generó el autor con IA y se redimensionaron s
 | `4-anti-gravity-drone-concept.jpg` — hoja de concepto del dron antigravedad | ![4](screenshots/wallpapers/light-4.jpg) | ![4, noche](screenshots/wallpapers/night-4.jpg) | Escritorio despejado con ventanas flotantes: el más claro y abierto |
 | `5-arleigh-burke-destroyer-blueprint.jpg` — póster de plano del destructor Aegis clase Arleigh Burke | ![5](screenshots/wallpapers/light-5.jpg) | ![5, noche](screenshots/wallpapers/night-5.jpg) | Ventanas en mosaico a la derecha: el barco, sus datos y la vista lateral siguen visibles a la izquierda |
 | `6-f-16v-viper-blueprint.jpg` — plano técnico del F-16V Fighting Falcon | ![6](screenshots/wallpapers/light-6.jpg) | ![6, noche](screenshots/wallpapers/night-6.jpg) | Un escritorio lleno de detalle: el que más trazo tiene, con vistas, cotas y armamento |
+| `7-b-52-stratofortress-blueprint.jpg` — póster de plano del B-52 Stratofortress | ![7](screenshots/wallpapers/light-7.jpg) | ![7, noche](screenshots/wallpapers/night-7.jpg) | Ventanas en la parte inferior: el bombardero llena la mitad superior y sigue a la vista |
+| `8-maya-class-destroyer-blueprint.jpg` — póster de plano del destructor Aegis clase Maya | ![8](screenshots/wallpapers/light-8.jpg) | ![8, noche](screenshots/wallpapers/night-8.jpg) | Un escritorio lleno de color: atardecer, ciudad y mar alrededor del barco, con papel más tranquilo en la mitad inferior |
 
 El dibujo del salvapantallas también lo generó el autor con IA; se borraron su reloj, fecha, estado y texto de música para dibujarlos en vivo.
 

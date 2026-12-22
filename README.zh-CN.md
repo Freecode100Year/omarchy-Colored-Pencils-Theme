@@ -14,7 +14,7 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 | 部分 | 是什么 | 位置 |
 |---|---|---|
-| **Colored Pencils** | 主题本体：配色、六张壁纸、外壳样式 | `colors.toml`、`backgrounds/`、`shell.*.toml` |
+| **Colored Pencils** | 主题本体：配色、八张壁纸、外壳样式 | `colors.toml`、`backgrounds/`、`shell.*.toml` |
 | **Colored Pencils Night** | 夜色版：同样的画，画在深靛蓝纸上 | `variants/colored-pencils-night/` |
 | **屏保** | 无人机插画屏保，带时钟、天气和音乐控制 | `screensaver/` |
 | **扩展配色** | fzf、lazygit、tmux、bat 的配套颜色 | `extras/` |
@@ -72,7 +72,7 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 ## Colored Pencils Night 夜色版
 
-夜色版不是简单反色：粉、天青、蓝紫三支彩铅仍是点缀色。六张壁纸重新处理成深靛蓝纸上的霓虹彩铅（只翻转明度，每支彩铅的色相不变），配色在深色纸上按同样的对比度目标重新求解。
+夜色版不是简单反色：粉、天青、蓝紫三支彩铅仍是点缀色。八张壁纸重新处理成深靛蓝纸上的霓虹彩铅（只翻转明度，每支彩铅的色相不变），配色在深色纸上按同样的对比度目标重新求解。
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/variants/install-night.sh            # 安装并切换过去
@@ -175,7 +175,7 @@ colored-pencils-screensaver uninstall          # 彻底卸载
 
 ## 壁纸
 
-六张 2560×1600 壁纸都由作者用 AI 生成，再按内容感知方式缩放到 16:10 屏幕铺满，画面和文字都不裁切、不压扁。用 Super + Ctrl + Space 切换。
+八张 2560×1600 壁纸都由作者用 AI 生成，再按内容感知方式缩放到 16:10 屏幕铺满，画面和文字都不裁切、不压扁。用 Super + Ctrl + Space 切换。
 
 | | Colored Pencils | Colored Pencils Night | 推荐场景 |
 |---|---|---|---|
@@ -185,6 +185,8 @@ colored-pencils-screensaver uninstall          # 彻底卸载
 | `4-anti-gravity-drone-concept.jpg` — 反重力无人机设定稿 | ![4](screenshots/wallpapers/light-4.jpg) | ![4（夜色）](screenshots/wallpapers/night-4.jpg) | 浮动窗口、干净的桌面：最亮、最空 |
 | `5-arleigh-burke-destroyer-blueprint.jpg` — 阿利·伯克级宙斯盾驱逐舰蓝图海报 | ![5](screenshots/wallpapers/light-5.jpg) | ![5（夜色）](screenshots/wallpapers/night-5.jpg) | 窗口平铺在右侧：左边的舰体、参数和侧视图依然可见 |
 | `6-f-16v-viper-blueprint.jpg` — F-16V 战隼彩铅技术蓝图 | ![6](screenshots/wallpapers/light-6.jpg) | ![6（夜色）](screenshots/wallpapers/night-6.jpg) | 喜欢细节丰富的桌面：线条最多，满是视图、尺寸标注和挂载 |
+| `7-b-52-stratofortress-blueprint.jpg` — B-52 同温层堡垒蓝图海报 | ![7](screenshots/wallpapers/light-7.jpg) | ![7（夜色）](screenshots/wallpapers/night-7.jpg) | 窗口排在屏幕下方：轰炸机占满上半部分，始终露在外面 |
+| `8-maya-class-destroyer-blueprint.jpg` — 摩耶级宙斯盾驱逐舰蓝图海报 | ![8](screenshots/wallpapers/light-8.jpg) | ![8（夜色）](screenshots/wallpapers/night-8.jpg) | 喜欢色彩丰富的桌面：舰体周围是夕阳、城市和海浪，下半部分留白较多 |
 
 屏保插画同样由作者用 AI 生成；画里的时钟、日期、状态和音乐文字都已抹掉，改为实时绘制。
 

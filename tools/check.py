@@ -120,8 +120,8 @@ def jpeg_size(p):
 
 for d in themes:
     bgs = sorted((d / "backgrounds").glob("*"))
-    if not 2 <= len(bgs) <= 6:
-        err(f"{(d / 'backgrounds').relative_to(root)}: {len(bgs)} wallpapers (keep 2 to 6, the same set in both variants)")
+    if not 2 <= len(bgs) <= 8:
+        err(f"{(d / 'backgrounds').relative_to(root)}: {len(bgs)} wallpapers (keep 2 to 8, the same set in both variants)")
     for p in bgs:
         size = jpeg_size(p) if p.suffix.lower() in (".jpg", ".jpeg") else None
         if size != (2560, 1600):
