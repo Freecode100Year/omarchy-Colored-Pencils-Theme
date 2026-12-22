@@ -6,7 +6,7 @@
     (paper, cursor line, code block / status bar, selection), and the shell
     overrides only use colors from their theme's palette
   * every JSON block in the READMEs parses (the configuration examples)
-  * wallpapers are 2560x1600 JPEGs and the screenshots the READMEs show exist
+  * wallpapers are 2560x1600 JPEGs, the same set in both variants, and the screenshots the READMEs show exist
   * every file or folder the READMEs mention exists, and the four READMEs
     mention the same ones (so a new feature is not documented in one only)
   * extras/ is up to date with colors.toml (tools/make-extras.py --check)
@@ -120,12 +120,17 @@ def jpeg_size(p):
 
 for d in themes:
     bgs = sorted((d / "backgrounds").glob("*"))
-    if not 2 <= len(bgs) <= 4:
-        err(f"{(d / 'backgrounds').relative_to(root)}: {len(bgs)} wallpapers (Omarchy expects 2 to 4)")
+    if not 2 <= len(bgs) <= 6:
+        err(f"{(d / 'backgrounds').relative_to(root)}: {len(bgs)} wallpapers (keep 2 to 6, the same set in both variants)")
     for p in bgs:
         size = jpeg_size(p) if p.suffix.lower() in (".jpg", ".jpeg") else None
         if size != (2560, 1600):
             err(f"{p.relative_to(root)}: {size or 'not a JPEG'} (wallpapers are 2560x1600 so they fill a 16:10 screen)")
+
+names = {d: sorted(p.name for p in (d / "backgrounds").glob("*")) for d in themes}
+if len(set(map(tuple, names.values()))) > 1:
+    err("the light and night variants must ship the same wallpapers: " + "; ".join(
+        f"{d.relative_to(root) if d != root else '.'}: {', '.join(n)}" for d, n in names.items()))
 
 
 # ---- READMEs ----------------------------------------------------------------------

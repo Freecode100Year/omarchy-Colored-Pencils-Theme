@@ -14,7 +14,7 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 | 部分 | 内容 | 場所 |
 |---|---|---|
-| **Colored Pencils** | テーマ本体：配色、壁紙 4 枚、シェルのスタイル | `colors.toml`、`backgrounds/`、`shell.*.toml` |
+| **Colored Pencils** | テーマ本体：配色、壁紙 6 枚、シェルのスタイル | `colors.toml`、`backgrounds/`、`shell.*.toml` |
 | **Colored Pencils Night** | ダーク版：同じ絵を深い藍色の紙に | `variants/colored-pencils-night/` |
 | **スクリーンセーバー** | 時計・天気・音楽操作つきのドローンのイラスト | `screensaver/` |
 | **エクストラ** | fzf、lazygit、tmux、bat 用のおそろいの配色 | `extras/` |
@@ -72,7 +72,7 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 ## Colored Pencils Night
 
-ダーク版は色を反転しただけではありません。ピンク、空色、青紫の色鉛筆をアクセントとして残しています。壁紙 4 枚は深い藍色の紙に描いたネオン色鉛筆として描き直し（明度だけを反転するので、色鉛筆の色相はそのまま）、配色も暗い紙の上で同じコントラスト目標を満たすように計算し直しました。
+ダーク版は色を反転しただけではありません。ピンク、空色、青紫の色鉛筆をアクセントとして残しています。壁紙 6 枚は深い藍色の紙に描いたネオン色鉛筆として描き直し（明度だけを反転するので、色鉛筆の色相はそのまま）、配色も暗い紙の上で同じコントラスト目標を満たすように計算し直しました。
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/variants/install-night.sh            # インストールして切り替える
@@ -175,7 +175,7 @@ colored-pencils-screensaver uninstall          # 完全に削除する
 
 ## 壁紙
 
-2560×1600 の壁紙 4 枚はすべて作者が AI で生成し、内容に応じたリサイズで 16:10 の画面いっぱいに広げています。絵も文字も切り取ったり押しつぶしたりしていません。Super + Ctrl + Space で切り替えます。
+2560×1600 の壁紙 6 枚はすべて作者が AI で生成し、内容に応じたリサイズで 16:10 の画面いっぱいに広げています。絵も文字も切り取ったり押しつぶしたりしていません。Super + Ctrl + Space で切り替えます。
 
 | | Colored Pencils | Colored Pencils Night | おすすめの場面 |
 |---|---|---|---|
@@ -183,6 +183,8 @@ colored-pencils-screensaver uninstall          # 完全に削除する
 | `2-ion-drone-blueprint.jpg` — 設計図カード | ![2](screenshots/wallpapers/light-2.jpg) | ![2（夜）](screenshots/wallpapers/night-2.jpg) | 画面共有やプレゼン：線がいちばん太く、縮小しても見やすい |
 | `3-nuclear-submarine-blueprint.jpg` — 原子力潜水艦の設計図 | ![3](screenshots/wallpapers/light-3.jpg) | ![3（夜）](screenshots/wallpapers/night-3.jpg) | 長時間の執筆やコーディング：いちばん落ち着いていて、文字の後ろの余白が多い |
 | `4-anti-gravity-drone-concept.jpg` — 反重力ドローンの設定画 | ![4](screenshots/wallpapers/light-4.jpg) | ![4（夜）](screenshots/wallpapers/night-4.jpg) | フローティングウィンドウのすっきりしたデスクトップ：いちばん明るく、余白が多い |
+| `5-arleigh-burke-destroyer-blueprint.jpg` — アーレイ・バーク級イージス駆逐艦の設計図ポスター | ![5](screenshots/wallpapers/light-5.jpg) | ![5（夜）](screenshots/wallpapers/night-5.jpg) | ウィンドウを右にタイル配置：左の艦体、諸元、側面図が見えたまま |
+| `6-f-16v-viper-blueprint.jpg` — F-16V ファイティング・ファルコンの技術設計図 | ![6](screenshots/wallpapers/light-6.jpg) | ![6（夜）](screenshots/wallpapers/night-6.jpg) | 細部の多いデスクトップが好きな人に：線がいちばん多く、各面図、寸法、搭載兵装でいっぱい |
 
 スクリーンセーバーのイラストも作者が AI で生成したものです。時計、日付、状態、音楽の文字は消して、リアルタイムに描くようにしています。
 
