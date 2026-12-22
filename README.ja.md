@@ -14,9 +14,10 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 | 部分 | 内容 | 場所 |
 |---|---|---|
-| **Colored Pencils** | テーマ本体：配色、壁紙 8 枚、シェルのスタイル | `colors.toml`、`backgrounds/`、`shell.*.toml` |
+| **Colored Pencils** | テーマ本体：配色、壁紙 8 枚（イントロ動画つき）、シェルのスタイル | `colors.toml`、`backgrounds/`、`shell.*.toml` |
 | **Colored Pencils Night** | ダーク版：同じ絵を深い藍色の紙に | `variants/colored-pencils-night/` |
 | **スクリーンセーバー** | 時計・天気・音楽操作つきのドローンのイラスト | `screensaver/` |
+| **サウンド** | イントロに合わせた起動音と、シャットダウン音 | `sounds/` |
 | **エクストラ** | fzf、lazygit、tmux、bat 用のおそろいの配色 | `extras/` |
 
 ## スクリーンショット
@@ -80,6 +81,30 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 ```
 
 テーマ選択画面に **Colored Pencils Night** として Colored Pencils の隣に並びます。`variants/uninstall-night.sh` で削除できます（使用中なら先に Colored Pencils に戻します）。
+
+## イントロ動画
+
+![イントロ、ライトと夜](screenshots/intro.jpg)
+
+ログイン時と、このテーマや壁紙を選んだときに、壁紙がひとりでに描かれます。ネオンの一筆が白い紙を横切り、そこから輪郭線が広がり、色鉛筆のハッチングが色を塗り、最後に光が通り過ぎて壁紙が完成します。両方のバージョンのすべての壁紙に専用の動画があり、5.6 秒・60 fps、場所は `backgrounds/intros/` です。
+
+テーマに含まれているので、インストールは不要です。`omarchy theme bg intro disable` で全テーマのイントロをオフにできます。`tools/render-intros.py` が壁紙から生成します。
+
+## 起動音とシャットダウン音
+
+お好みで追加できる 2 つの音で、`tools/render-sounds.py` がこのテーマのために合成したものです。起動音はログイン時にイントロと一緒に流れます。ネオンの一筆の風切り音、輪郭線に合わせた撥弦、鉛筆の擦れる音、最後の光に合わせた鐘の音です。シャットダウン音は 2 秒で、シャットダウンか再起動のときだけ鳴り、ログアウトでは鳴りません。
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/sounds/install.sh
+
+colored-pencils-sounds play startup    # 今すぐ聴く
+colored-pencils-sounds play shutdown
+colored-pencils-sounds volume 40       # 0〜100、既定は 60
+colored-pencils-sounds always on       # ほかのテーマでも鳴らす
+colored-pencils-sounds disable         # 両方オフにする
+```
+
+Colored Pencils か Colored Pencils Night を使っているときだけ鳴り、ミュート中は無音のままです。`sounds/uninstall.sh` で削除できます。
 
 ## エクストラ：fzf、lazygit、tmux、bat
 

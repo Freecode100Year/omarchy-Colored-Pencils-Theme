@@ -14,9 +14,10 @@ What is in this repository:
 
 | Part | What it is | Where |
 |---|---|---|
-| **Colored Pencils** | The theme: palette, eight wallpapers, shell styling | `colors.toml`, `backgrounds/`, `shell.*.toml` |
+| **Colored Pencils** | The theme: palette, eight wallpapers with intro videos, shell styling | `colors.toml`, `backgrounds/`, `shell.*.toml` |
 | **Colored Pencils Night** | Dark variant: the same drawings on deep indigo paper | `variants/colored-pencils-night/` |
 | **Screensaver** | Animated drone artwork with clock, weather and music controls | `screensaver/` |
+| **Sounds** | A startup sound in time with the intro, and a shutdown sound | `sounds/` |
 | **Extras** | Matching colors for fzf, lazygit, tmux and bat | `extras/` |
 
 ## Screenshots
@@ -80,6 +81,30 @@ The dark variant keeps the pencil pink, sky blue and blue-violet as accents inst
 ```
 
 It appears in the theme picker as **Colored Pencils Night**, next to Colored Pencils. `variants/uninstall-night.sh` removes it (switching back to Colored Pencils first if it is in use).
+
+## Intro videos
+
+![The intro, light and night](screenshots/intro.jpg)
+
+At login, and when you pick the theme or one of its wallpapers, the wallpaper draws itself: a neon stroke crosses the empty paper, the outlines sketch themselves outward from it, pencil hatching fills in the color, and a last sheen of light leaves the finished wallpaper. Every wallpaper has its own, in both variants: 5.6 seconds at 60 fps, in `backgrounds/intros/`.
+
+They come with the theme; there is nothing to install. Switch intros off for every theme with `omarchy theme bg intro disable`. `tools/render-intros.py` renders them from the wallpapers.
+
+## Startup and shutdown sounds
+
+An optional pair of sounds, synthesized for this theme by `tools/render-sounds.py`. The startup sound follows the intro at login: the rush of the neon stroke, plucked notes for the outlines, pencil scratching, and bells on the closing sheen. The shutdown sound is two seconds long and plays when you shut down or restart, not when you log out.
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/sounds/install.sh
+
+colored-pencils-sounds play startup    # hear it now
+colored-pencils-sounds play shutdown
+colored-pencils-sounds volume 40       # 0 to 100, default 60
+colored-pencils-sounds always on       # also with other themes
+colored-pencils-sounds disable         # switch both off
+```
+
+They play only while Colored Pencils or Colored Pencils Night is in use, and a muted computer stays silent. `sounds/uninstall.sh` removes them.
 
 ## Extras: fzf, lazygit, tmux, bat
 

@@ -1,0 +1,77 @@
+#!/bin/bash
+# Startup and shutdown sounds for the Colored Pencils theme.
+#
+#   colored-pencils-sounds play [startup|shutdown]  hear them now
+#   colored-pencils-sounds enable | disable         switch both on or off
+#   colored-pencils-sounds volume [0-100]           show or set the volume
+#   colored-pencils-sounds always on|off            also play with other themes (default: off)
+#   colored-pencils-sounds status
+#
+# They go through the normal output, so a muted computer stays silent.
+set -uo pipefail
+
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/colored-pencils-sounds"
+config="$HOME/.config/colored-pencils-sounds.conf"
+unit=colored-pencils-sounds.service
+volume=60 always=off
+if [[ -r $config ]]; then
+  while IFS='=' read -r key value; do
+    case $key in
+      volume) [[ $value =~ ^[0-9]{1,3}$ ]] && ((10#$value <= 100)) && volume=$((10#$value)) ;;
+      always) [[ $value == on ]] && always=on ;;
+    esac
+  done <"$config"
+fi
+
+save() { mkdir -p "${config%/*}" && printf 'volume=%s\nalways=%s\n' "$volume" "$always" >"$config"; }
+play() { timeout "$2" pw-play --volume "$(awk "BEGIN { print $volume / 100 }")" "$dir/$1.ogg"; }
+wanted() {
+  [[ $always == on ]] && return 0
+  [[ $(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null) == colored-pencils* ]]
+}
+
+case ${1:-} in
+  session-start)
+    # At login, start together with the theme's intro video. Without one
+    # (another wallpaper, intros switched off) play after a short wait.
+    if wanted; then
+      for ((i = 0; i < 60; i++)); do
+        [[ $(timeout 1 owe status 2>/dev/null) == *'"intro":true'* ]] && break
+        sleep 0.1
+      done
+      play startup 10
+    fi
+    # Stay up: stopping this service is what plays the shutdown sound.
+    exec sleep infinity
+    ;;
+  session-stop)
+    # Only for a shutdown or restart, not for logging out or an update.
+    [[ $(systemctl is-system-running 2>/dev/null) == stopping ]] && wanted && play shutdown 3
+    exit 0
+    ;;
+  play)
+    case ${2:-startup} in
+      startup | shutdown) play "${2:-startup}" 10 ;;
+      *) echo "Choose startup or shutdown." >&2; exit 2 ;;
+    esac
+    ;;
+  enable) systemctl --user enable "$unit" && echo "On from the next login." ;;
+  disable) systemctl --user disable --now "$unit" && echo "Off." ;;
+  volume)
+    if [[ -n ${2:-} ]]; then
+      [[ $2 =~ ^[0-9]{1,3}$ ]] && ((10#$2 <= 100)) || { echo "The volume is a number from 0 to 100." >&2; exit 2; }
+      volume=$((10#$2)); save
+    fi
+    echo "volume: $volume"
+    ;;
+  always)
+    case ${2:-} in on | off) always=$2; save ;; "") ;; *) echo "Use on or off." >&2; exit 2 ;; esac
+    echo "always: $always"
+    ;;
+  status)
+    echo "enabled: $(systemctl --user is-enabled "$unit" 2>/dev/null || true)"
+    echo "volume: $volume"
+    echo "always: $always"
+    ;;
+  *) sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "$0"; [[ -z ${1:-} || $1 == -h || $1 == --help ]] || exit 2 ;;
+esac

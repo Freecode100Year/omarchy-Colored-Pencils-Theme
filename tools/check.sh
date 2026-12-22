@@ -9,7 +9,7 @@ fail=0
 
 python3 tools/check.py || fail=1
 
-mapfile -t scripts < <(git ls-files '*.sh' 'screensaver/colored-pencils-screensaver' 'extras/theme-hook' 2>/dev/null || find . -name '*.sh' -not -path './.git/*')
+mapfile -t scripts < <(git ls-files '*.sh' 'screensaver/colored-pencils-screensaver' 'sounds/colored-pencils-sounds' 'extras/theme-hook' 2>/dev/null || find . -name '*.sh' -not -path './.git/*')
 for s in "${scripts[@]}"; do
   bash -n "$s" || { echo "bash syntax error: $s"; fail=1; }
 done

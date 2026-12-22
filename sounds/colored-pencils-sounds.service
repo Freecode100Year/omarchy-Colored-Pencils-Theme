@@ -1,0 +1,13 @@
+[Unit]
+Description=Colored Pencils startup and shutdown sounds
+PartOf=graphical-session.target
+# Stopped before these, so the shutdown sound still has a sound server.
+After=graphical-session.target pipewire.service wireplumber.service
+
+[Service]
+ExecStart=%h/.local/bin/colored-pencils-sounds session-start
+ExecStop=%h/.local/bin/colored-pencils-sounds session-stop
+TimeoutStopSec=4
+
+[Install]
+WantedBy=graphical-session.target

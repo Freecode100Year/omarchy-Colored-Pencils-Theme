@@ -14,9 +14,10 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 | 部分 | 是什么 | 位置 |
 |---|---|---|
-| **Colored Pencils** | 主题本体：配色、八张壁纸、外壳样式 | `colors.toml`、`backgrounds/`、`shell.*.toml` |
+| **Colored Pencils** | 主题本体：配色、八张壁纸（带开场动画）、外壳样式 | `colors.toml`、`backgrounds/`、`shell.*.toml` |
 | **Colored Pencils Night** | 夜色版：同样的画，画在深靛蓝纸上 | `variants/colored-pencils-night/` |
 | **屏保** | 无人机插画屏保，带时钟、天气和音乐控制 | `screensaver/` |
+| **音效** | 与开场动画同步的开机音效，以及关机音效 | `sounds/` |
 | **扩展配色** | fzf、lazygit、tmux、bat 的配套颜色 | `extras/` |
 
 ## 截图
@@ -80,6 +81,30 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 ```
 
 它在主题选择器里叫 **Colored Pencils Night**，和 Colored Pencils 并列。`variants/uninstall-night.sh` 删除它（正在使用时先切回 Colored Pencils）。
+
+## 开场动画
+
+![开场动画，浅色与夜色](screenshots/intro.jpg)
+
+登录时，以及切换到本主题或换壁纸时，壁纸会自己画出来：一道霓虹笔迹划过空白画纸，轮廓线从笔迹两侧勾出，彩铅排线铺上颜色，最后一道光扫过，定格成壁纸。两个版本的每张壁纸都有自己的动画，5.6 秒、60 帧，放在 `backgrounds/intros/`。
+
+动画随主题自带，不用另外安装。`omarchy theme bg intro disable` 可以关掉所有主题的开场动画。`tools/render-intros.py` 负责从壁纸渲染它们。
+
+## 开机与关机音效
+
+可选安装的一对音效，由 `tools/render-sounds.py` 为本主题合成。开机音效在登录时跟着开场动画走：霓虹笔划过的风声、勾线时的拨弦、铅笔的沙沙声，扫光时响起钟声。关机音效两秒，只在关机或重启时播放，注销时不播。
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/sounds/install.sh
+
+colored-pencils-sounds play startup    # 现在就听
+colored-pencils-sounds play shutdown
+colored-pencils-sounds volume 40       # 0 到 100，默认 60
+colored-pencils-sounds always on       # 用其他主题时也播放
+colored-pencils-sounds disable         # 两个都关掉
+```
+
+只有正在使用 Colored Pencils 或 Colored Pencils Night 时才会播放；电脑静音时不出声。`sounds/uninstall.sh` 可以卸载。
 
 ## 扩展配色：fzf、lazygit、tmux、bat
 

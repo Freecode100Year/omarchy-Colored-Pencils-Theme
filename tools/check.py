@@ -119,7 +119,11 @@ def jpeg_size(p):
 
 
 for d in themes:
-    bgs = sorted((d / "backgrounds").glob("*"))
+    bgs = sorted(p for p in (d / "backgrounds").glob("*") if p.is_file())
+    stems = {p.stem for p in bgs}
+    intros = {p.stem for p in (d / "backgrounds/intros").glob("*.mp4")}
+    if stems != intros:
+        err(f"{(d / 'backgrounds/intros').relative_to(root)}: every wallpaper needs an intro of the same name (tools/render-intros.py): {', '.join(sorted(stems ^ intros))}")
     if not 2 <= len(bgs) <= 8:
         err(f"{(d / 'backgrounds').relative_to(root)}: {len(bgs)} wallpapers (keep 2 to 8, the same set in both variants)")
     for p in bgs:
@@ -127,7 +131,7 @@ for d in themes:
         if size != (2560, 1600):
             err(f"{p.relative_to(root)}: {size or 'not a JPEG'} (wallpapers are 2560x1600 so they fill a 16:10 screen)")
 
-names = {d: sorted(p.name for p in (d / "backgrounds").glob("*")) for d in themes}
+names = {d: sorted(p.name for p in (d / "backgrounds").glob("*") if p.is_file()) for d in themes}
 if len(set(map(tuple, names.values()))) > 1:
     err("the light and night variants must ship the same wallpapers: " + "; ".join(
         f"{d.relative_to(root) if d != root else '.'}: {', '.join(n)}" for d, n in names.items()))

@@ -14,9 +14,10 @@ Qué hay en este repositorio:
 
 | Parte | Qué es | Dónde |
 |---|---|---|
-| **Colored Pencils** | El tema: paleta, ocho fondos, estilo del shell | `colors.toml`, `backgrounds/`, `shell.*.toml` |
+| **Colored Pencils** | El tema: paleta, ocho fondos con vídeos de introducción, estilo del shell | `colors.toml`, `backgrounds/`, `shell.*.toml` |
 | **Colored Pencils Night** | Variante oscura: los mismos dibujos sobre papel índigo profundo | `variants/colored-pencils-night/` |
 | **Salvapantallas** | El dibujo del dron con reloj, tiempo y controles de música | `screensaver/` |
+| **Sonidos** | Un sonido de inicio al compás de la introducción y otro de apagado | `sounds/` |
 | **Extras** | Colores a juego para fzf, lazygit, tmux y bat | `extras/` |
 
 ## Capturas
@@ -80,6 +81,30 @@ La variante oscura no invierte el tema: conserva el rosa, el celeste y el azul v
 ```
 
 Aparece en el selector de temas como **Colored Pencils Night**, junto a Colored Pencils. `variants/uninstall-night.sh` la quita (y vuelve antes a Colored Pencils si está en uso).
+
+## Vídeos de introducción
+
+![La introducción, clara y de noche](screenshots/intro.jpg)
+
+Al iniciar sesión, y al elegir el tema o uno de sus fondos, el fondo se dibuja solo: un trazo de neón cruza el papel vacío, los contornos se esbozan a partir de él, el rayado a lápiz añade el color y un último destello deja el fondo terminado. Cada fondo tiene el suyo en ambas variantes: 5,6 segundos a 60 fps, en `backgrounds/intros/`.
+
+Vienen con el tema; no hay que instalar nada. `omarchy theme bg intro disable` desactiva las introducciones de todos los temas. `tools/render-intros.py` los genera a partir de los fondos.
+
+## Sonidos de inicio y apagado
+
+Un par de sonidos opcionales, sintetizados para este tema por `tools/render-sounds.py`. El de inicio sigue la introducción al iniciar sesión: el soplo del trazo de neón, notas pulsadas para los contornos, el roce del lápiz y campanas en el destello final. El de apagado dura dos segundos y suena al apagar o reiniciar, no al cerrar sesión.
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/sounds/install.sh
+
+colored-pencils-sounds play startup    # escucharlo ahora
+colored-pencils-sounds play shutdown
+colored-pencils-sounds volume 40       # de 0 a 100, por defecto 60
+colored-pencils-sounds always on       # también con otros temas
+colored-pencils-sounds disable         # desactivar ambos
+```
+
+Solo suenan mientras se usa Colored Pencils o Colored Pencils Night, y un equipo silenciado sigue en silencio. `sounds/uninstall.sh` los elimina.
 
 ## Extras: fzf, lazygit, tmux, bat
 
