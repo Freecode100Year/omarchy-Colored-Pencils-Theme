@@ -35,9 +35,16 @@ case ${1:-} in
     # At login, start together with the theme's intro video. Without one
     # (another wallpaper, intros switched off) play after a short wait.
     if wanted; then
-      for ((i = 0; i < 60; i++)); do
-        [[ $(timeout 1 owe status 2>/dev/null) == *'"intro":true'* ]] && break
-        sleep 0.1
+      # The daemon reports an intro while it still waits for the shell, so
+      # look for a renderer that is past the first frame.
+      start=$SECONDS limit=$((SECONDS + 6))
+      while ((SECONDS < limit)); do
+        state=$(timeout 1 owe render-status 2>/dev/null)
+        [[ $state == *'"intro":true'* && $state =~ \"time_pos\":[0-9.]*[1-9] ]] && break
+        # Announced but not on screen yet: allow it longer.
+        [[ $(timeout 1 owe status 2>/dev/null) == *'"intro":true'* ]] && limit=$((SECONDS + 4))
+        ((SECONDS < start + 20)) || break
+        sleep 0.05
       done
       play startup 10
     fi
