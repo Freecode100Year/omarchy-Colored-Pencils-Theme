@@ -17,6 +17,7 @@ Qué hay en este repositorio:
 | **Colored Pencils** | El tema: paleta, ocho fondos con vídeos de introducción, estilo del shell | `colors.toml`, `backgrounds/`, `shell.*.toml` |
 | **Colored Pencils Night** | Variante oscura: los mismos dibujos sobre papel índigo profundo | `variants/colored-pencils-night/` |
 | **Salvapantallas** | El dibujo del dron con reloj, tiempo y controles de música | `screensaver/` |
+| **Animación de apagado** | Un vórtice de iones se traga el fondo al apagar o reiniciar | `shutdown/` |
 | **Sonidos** | Un sonido de inicio al compás de la introducción y otro de apagado | `sounds/` |
 | **Extras** | Colores a juego para fzf, lazygit, tmux y bat | `extras/` |
 
@@ -90,9 +91,24 @@ Al iniciar sesión, y al elegir el tema o uno de sus fondos, el fondo se dibuja 
 
 Vienen con el tema; no hay que instalar nada. `omarchy theme bg intro disable` desactiva las introducciones de todos los temas. `tools/render-intros.py` los genera a partir de los fondos.
 
+## Animación de apagado
+
+![La animación de apagado, clara y de noche](screenshots/shutdown.jpg)
+
+No es la introducción al revés, sino un efecto propio: al apagar o reiniciar, el dibujo se desgarra, un vórtice de iones lo arrastra, se parte en dos brazos espirales y se colapsa en un punto. Un destello, dos ondas de choque de neón, y solo queda el logotipo de Omarchy. Dura tres segundos; el equipo espera al último fotograma y luego se apaga.
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/shutdown/install.sh
+
+omarchy-shell colored-pencils-shutdown preview      # verla ahora, sin apagar
+omarchy plugin disable colored-pencils.shutdown     # desactivarla (enable: activarla)
+```
+
+Es un complemento opcional del shell de Omarchy, dibujado en directo a partir del fondo actual en todos los monitores. Solo aparece con Colored Pencils o Colored Pencils Night, y no si las animaciones de Hyprland están desactivadas. Con los sonidos de abajo instalados, el de apagado suena a la vez. `shutdown/uninstall.sh` la elimina; `tools/build-shutdown.sh` compila su shader.
+
 ## Sonidos de inicio y apagado
 
-Un par de sonidos opcionales, sintetizados para este tema por `tools/render-sounds.py`. El de inicio sigue la introducción al iniciar sesión: el soplo del trazo de neón, notas pulsadas para los contornos, el roce del lápiz y campanas en el destello final. El de apagado dura dos segundos y suena al apagar o reiniciar, no al cerrar sesión.
+Un par de sonidos opcionales, sintetizados para este tema por `tools/render-sounds.py`. El de inicio sigue la introducción al iniciar sesión: el soplo del trazo de neón, notas pulsadas para los contornos, el roce del lápiz y campanas en el destello final. El de apagado sigue la animación de apagado: una succión que gira cada vez más rápido, el colapso y un acorde que se extingue. También funciona sin la animación, y suena al apagar o reiniciar, no al cerrar sesión.
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/sounds/install.sh

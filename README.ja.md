@@ -17,6 +17,7 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 | **Colored Pencils** | テーマ本体：配色、壁紙 8 枚（イントロ動画つき）、シェルのスタイル | `colors.toml`、`backgrounds/`、`shell.*.toml` |
 | **Colored Pencils Night** | ダーク版：同じ絵を深い藍色の紙に | `variants/colored-pencils-night/` |
 | **スクリーンセーバー** | 時計・天気・音楽操作つきのドローンのイラスト | `screensaver/` |
+| **シャットダウンアニメーション** | シャットダウンや再起動のとき、壁紙がイオンの渦に吸い込まれる | `shutdown/` |
 | **サウンド** | イントロに合わせた起動音と、シャットダウン音 | `sounds/` |
 | **エクストラ** | fzf、lazygit、tmux、bat 用のおそろいの配色 | `extras/` |
 
@@ -90,9 +91,24 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 テーマに含まれているので、インストールは不要です。`omarchy theme bg intro disable` で全テーマのイントロをオフにできます。`tools/render-intros.py` が壁紙から生成します。
 
+## シャットダウンアニメーション
+
+![シャットダウンアニメーション、ライトと夜](screenshots/shutdown.jpg)
+
+イントロの逆再生ではなく、独自の演出です。シャットダウンか再起動をすると、絵がはがれてイオンの渦に引き込まれ、2 本の渦状腕に裂けて一点につぶれます。閃光と 2 つのネオンの衝撃波のあとには、Omarchy のロゴだけが残ります。長さは 3 秒で、最後のフレームを待ってから電源が切れます。
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/shutdown/install.sh
+
+omarchy-shell colored-pencils-shutdown preview      # 今すぐ見る（電源は切れません）
+omarchy plugin disable colored-pencils.shutdown     # オフにする（enable で再びオン）
+```
+
+お好みで追加できる Omarchy シェルのプラグインで、現在の壁紙からリアルタイムに描画し、すべてのモニターで再生します。Colored Pencils か Colored Pencils Night を使っているときだけ動き、Hyprland のアニメーションがオフなら再生しません。下のサウンドを入れると、シャットダウン音が同期して鳴ります。`shutdown/uninstall.sh` で削除でき、`tools/build-shutdown.sh` がシェーダーをコンパイルします。
+
 ## 起動音とシャットダウン音
 
-お好みで追加できる 2 つの音で、`tools/render-sounds.py` がこのテーマのために合成したものです。起動音はログイン時にイントロと一緒に流れます。ネオンの一筆の風切り音、輪郭線に合わせた撥弦、鉛筆の擦れる音、最後の光に合わせた鐘の音です。シャットダウン音は 2 秒で、シャットダウンか再起動のときだけ鳴り、ログアウトでは鳴りません。
+お好みで追加できる 2 つの音で、`tools/render-sounds.py` がこのテーマのために合成したものです。起動音はログイン時にイントロと一緒に流れます。ネオンの一筆の風切り音、輪郭線に合わせた撥弦、鉛筆の擦れる音、最後の光に合わせた鐘の音です。シャットダウン音はシャットダウンアニメーションに合わせたもので、速まりながら回る吸い込み音、つぶれる一撃、消えていく和音と続きます。アニメーションがなくても使え、シャットダウンか再起動のときだけ鳴り、ログアウトでは鳴りません。
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/sounds/install.sh

@@ -4,7 +4,8 @@
   tools/render-sounds.py [DIR]     write startup.ogg and shutdown.ogg (default: sounds/)
 
 startup.ogg follows the intro video: the neon stroke, the outlines, the pencil
-hatching and the closing sheen. shutdown.ogg is the short way back.
+hatching and the closing sheen. shutdown.ogg follows the shutdown animation
+(shutdown/): a rising, spinning pull, the collapse, and one dying chord.
 """
 import subprocess, sys
 from pathlib import Path
@@ -133,15 +134,27 @@ def startup(path):
 
 
 def shutdown(path):
-    mix = np.zeros((int(2.2 * SR), 2))
-    for k, n in enumerate([86, 81, 78, 74, 69]):
-        put(mix, .02 + k * .13, bell(n, 1.5, .7), .26, .6 - .3 * k)
-    put(mix, .35, whoosh(.95, 3200, 220), .38)
-    put(mix, .40, scratch(.32, 1200, 4500), .14, .3)
-    p = pad([38, 50, 57, 62], 1.95, .12, 1.5)
-    mix[int(.2 * SR):int(.2 * SR) + len(p)] += p[:len(mix) - int(.2 * SR)] * .9
-    put(mix, .72, bell(50, 1.4, .4), .36)
-    save(room(mix, .22, 1.0), path, .55)
+    mix = np.zeros((int(3.6 * SR), 2))
+    end = 2.15                                                      # the vortex collapses
+    n = int(end * SR)
+    t = np.arange(n) / SR
+    k = t / end
+    # Suction: noise and a tone that climb and spin from side to side, faster and faster.
+    spin = np.sin(2 * np.pi * (.6 * t + 5.5 * k ** 3.2))
+    pull = band(rng.normal(0, 1, n), 180, 900) * (1 - k) + band(rng.normal(0, 1, n), 900, 5200) * k ** 1.5
+    tone = np.sin(2 * np.pi * np.cumsum(70 * 2 ** (3.6 * k ** 2)) / SR) + .4 * np.sin(2 * np.pi * np.cumsum(105 * 2 ** (3.6 * k ** 2)) / SR)
+    swell = (.10 + .90 * k ** 1.8) * np.minimum((end - t) / .03, 1) * np.minimum(t / .08, 1)
+    for c, side in ((0, -1), (1, 1)):
+        mix[:n, c] += (pull * .55 + tone * .22) * swell * (1 + .6 * side * spin * k ** .5)
+    for at in np.linspace(.12, 1.0, 9):                              # the paper tears
+        put(mix, at + rng.uniform(-.03, .03), scratch(rng.uniform(.07, .16), 1300, 6500), .22, rng.uniform(-.8, .8))
+    # Collapse: a deep drop, a flash of glass and one chord that dies away.
+    d = np.arange(int(1.1 * SR)) / SR
+    put(mix, end, np.sin(2 * np.pi * np.cumsum(38 + 90 * np.exp(-d / .07)) / SR) * np.exp(-d * 4.2), 1.15)
+    put(mix, end, band(rng.normal(0, 1, len(d)), 2500, 9000) * np.exp(-d * 11), .35)
+    for j, note in enumerate([50, 62, 69, 74]):
+        put(mix, end + .02 * j, bell(note, 1.35, .6), .26, -.45 + .3 * j)
+    save(room(mix, .22, 1.0), path, .58)
 
 
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "sounds"

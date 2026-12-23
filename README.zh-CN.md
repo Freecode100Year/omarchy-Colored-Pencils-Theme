@@ -17,6 +17,7 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 | **Colored Pencils** | 主题本体：配色、八张壁纸（带开场动画）、外壳样式 | `colors.toml`、`backgrounds/`、`shell.*.toml` |
 | **Colored Pencils Night** | 夜色版：同样的画，画在深靛蓝纸上 | `variants/colored-pencils-night/` |
 | **屏保** | 无人机插画屏保，带时钟、天气和音乐控制 | `screensaver/` |
+| **关机动画** | 关机或重启时，壁纸被卷进离子漩涡 | `shutdown/` |
 | **音效** | 与开场动画同步的开机音效，以及关机音效 | `sounds/` |
 | **扩展配色** | fzf、lazygit、tmux、bat 的配套颜色 | `extras/` |
 
@@ -90,9 +91,24 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 动画随主题自带，不用另外安装。`omarchy theme bg intro disable` 可以关掉所有主题的开场动画。`tools/render-intros.py` 负责从壁纸渲染它们。
 
+## 关机动画
+
+![关机动画，浅色与夜色](screenshots/shutdown.jpg)
+
+它不是开场动画的倒放，而是另一套效果：关机或重启时，整张画被撕下来卷进离子漩涡，裂成两条旋臂，塌缩成一点；一道闪光、两圈霓虹冲击波过后，只剩 Omarchy 的徽标。全程三秒，电脑会等最后一帧播完再断电。
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/shutdown/install.sh
+
+omarchy-shell colored-pencils-shutdown preview      # 现在就看，不会关机
+omarchy plugin disable colored-pencils.shutdown     # 关掉（enable 重新打开）
+```
+
+这是一个可选安装的 Omarchy 外壳插件，用当前壁纸实时绘制，每块屏幕都会播放。只在使用 Colored Pencils 或 Colored Pencils Night 时播放；关闭了 Hyprland 动画时不播。装了下面的音效，关机音效会与它同步。`shutdown/uninstall.sh` 可以卸载；`tools/build-shutdown.sh` 负责编译着色器。
+
 ## 开机与关机音效
 
-可选安装的一对音效，由 `tools/render-sounds.py` 为本主题合成。开机音效在登录时跟着开场动画走：霓虹笔划过的风声、勾线时的拨弦、铅笔的沙沙声，扫光时响起钟声。关机音效两秒，只在关机或重启时播放，注销时不播。
+可选安装的一对音效，由 `tools/render-sounds.py` 为本主题合成。开机音效在登录时跟着开场动画走：霓虹笔划过的风声、勾线时的拨弦、铅笔的沙沙声，扫光时响起钟声。关机音效跟着关机动画走：越转越急的吸入声、塌缩的一击，最后一个和弦慢慢消失；没装关机动画也能用，只在关机或重启时播放，注销时不播。
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/sounds/install.sh

@@ -7,7 +7,7 @@ After=graphical-session.target pipewire.service wireplumber.service
 [Service]
 ExecStart=%h/.local/bin/colored-pencils-sounds session-start
 ExecStop=%h/.local/bin/colored-pencils-sounds session-stop
-TimeoutStopSec=4
+TimeoutStopSec=5
 
 [Install]
 WantedBy=graphical-session.target

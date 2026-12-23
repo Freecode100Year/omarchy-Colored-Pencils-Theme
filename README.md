@@ -17,6 +17,7 @@ What is in this repository:
 | **Colored Pencils** | The theme: palette, eight wallpapers with intro videos, shell styling | `colors.toml`, `backgrounds/`, `shell.*.toml` |
 | **Colored Pencils Night** | Dark variant: the same drawings on deep indigo paper | `variants/colored-pencils-night/` |
 | **Screensaver** | Animated drone artwork with clock, weather and music controls | `screensaver/` |
+| **Shutdown animation** | The wallpaper is pulled into an ion vortex when you shut down or restart | `shutdown/` |
 | **Sounds** | A startup sound in time with the intro, and a shutdown sound | `sounds/` |
 | **Extras** | Matching colors for fzf, lazygit, tmux and bat | `extras/` |
 
@@ -90,9 +91,24 @@ At login, and when you pick the theme or one of its wallpapers, the wallpaper dr
 
 They come with the theme; there is nothing to install. Switch intros off for every theme with `omarchy theme bg intro disable`. `tools/render-intros.py` renders them from the wallpapers.
 
+## Shutdown animation
+
+![The shutdown animation, light and night](screenshots/shutdown.jpg)
+
+Not the intro in reverse, but an effect of its own: when you shut down or restart, the drawing tears loose and is dragged into an ion vortex, splits into two spiral arms, and collapses to a point. A flash, two neon shock rings, and only Omarchy's logo is left. It takes three seconds; the computer waits for the last frame, then powers off.
+
+```bash
+~/.config/omarchy/themes/colored-pencils-theme/shutdown/install.sh
+
+omarchy-shell colored-pencils-shutdown preview      # watch it now, without shutting down
+omarchy plugin disable colored-pencils.shutdown     # switch it off (enable: back on)
+```
+
+It is an optional plugin for the Omarchy shell, drawn live from your current wallpaper on every monitor. It plays only with Colored Pencils or Colored Pencils Night, and not when Hyprland's animations are off. With the sounds below installed, the shutdown sound plays in time with it. `shutdown/uninstall.sh` removes it; `tools/build-shutdown.sh` compiles its shader.
+
 ## Startup and shutdown sounds
 
-An optional pair of sounds, synthesized for this theme by `tools/render-sounds.py`. The startup sound follows the intro at login: the rush of the neon stroke, plucked notes for the outlines, pencil scratching, and bells on the closing sheen. The shutdown sound is two seconds long and plays when you shut down or restart, not when you log out.
+An optional pair of sounds, synthesized for this theme by `tools/render-sounds.py`. The startup sound follows the intro at login: the rush of the neon stroke, plucked notes for the outlines, pencil scratching, and bells on the closing sheen. The shutdown sound follows the shutdown animation: a rising, spinning pull, the collapse, and one dying chord. It also works without the animation, and plays when you shut down or restart, not when you log out.
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/sounds/install.sh

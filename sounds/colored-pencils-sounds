@@ -13,6 +13,7 @@ set -uo pipefail
 dir="${XDG_DATA_HOME:-$HOME/.local/share}/colored-pencils-sounds"
 config="$HOME/.config/colored-pencils-sounds.conf"
 unit=colored-pencils-sounds.service
+played="${XDG_RUNTIME_DIR:-/run/user/$UID}/colored-pencils-shutdown.played"
 volume=60 always=off
 if [[ -r $config ]]; then
   while IFS='=' read -r key value; do
@@ -51,9 +52,18 @@ case ${1:-} in
     # Stay up: stopping this service is what plays the shutdown sound.
     exec sleep infinity
     ;;
+  animation)
+    # Called by the shutdown animation (shutdown/) on its first frame. The mark
+    # keeps session-stop from playing the same sound again.
+    systemctl --user is-active -q "$unit" && wanted || exit 0
+    [[ ${2:-} == preview ]] || touch "$played"
+    play shutdown 5
+    ;;
   session-stop)
+    # The animation already played it, within the last half minute.
+    [[ -n $(find "$played" -mmin -0.5 2>/dev/null) ]] && exit 0
     # Only for a shutdown or restart, not for logging out or an update.
-    [[ $(systemctl is-system-running 2>/dev/null) == stopping ]] && wanted && play shutdown 3
+    [[ $(systemctl is-system-running 2>/dev/null) == stopping ]] && wanted && play shutdown 4
     exit 0
     ;;
   play)

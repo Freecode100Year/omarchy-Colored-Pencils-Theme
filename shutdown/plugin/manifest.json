@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "colored-pencils.shutdown",
+  "name": "Colored Pencils Shutdown",
+  "version": "1.0.0",
+  "author": "Freecode100Year",
+  "description": "Pulls the wallpaper into an ion vortex when you shut down or restart with a Colored Pencils theme.",
+  "kinds": ["service"],
+  "entryPoints": { "service": "Service.qml" }
+}
