@@ -76,6 +76,16 @@ play_audibly() {
   lower
 }
 
+# At login the sound server may still be looking for its devices.
+wait_for_output() {
+  local sink i
+  for ((i = 0; i < 50; i++)); do
+    sink=$(output)
+    [[ -z $sink || $sink == auto_null ]] || break
+    sleep 0.1
+  done
+}
+
 wanted() {
   [[ $always == on ]] && return 0
   [[ $(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null) == colored-pencils* ]]
@@ -97,13 +107,12 @@ case ${1:-} in
         ((SECONDS < start + 20)) || break
         sleep 0.05
       done
-      # The sound server may still be looking for its devices.
-      for ((i = 0; i < 50; i++)); do
-        sink=$(output)
-        [[ -z $sink || $sink == auto_null ]] || break
-        sleep 0.1
-      done
+      wait_for_output
       play_audibly startup 10
+    elif [[ -r $raised ]]; then
+      # Another theme now, but the last shutdown left the volume raised.
+      wait_for_output
+      lower
     fi
     # Stay up: stopping this service is what plays the shutdown sound.
     exec sleep infinity
@@ -116,8 +125,10 @@ case ${1:-} in
     play_audibly shutdown 5
     ;;
   session-stop)
-    # The animation already played it, within the last half minute.
-    [[ -n $(find "$played" -mmin -0.5 2>/dev/null) ]] && exit 0
+    # The animation already played it, within the last half minute. The session
+    # ends during its last fading notes and kills the player before it can put
+    # the volume back, so do that here.
+    [[ -n $(find "$played" -mmin -0.5 2>/dev/null) ]] && { lower; exit 0; }
     # Only for a shutdown or restart, not for logging out or an update.
     [[ $(systemctl is-system-running 2>/dev/null) == stopping ]] && wanted && play_audibly shutdown 4
     exit 0
