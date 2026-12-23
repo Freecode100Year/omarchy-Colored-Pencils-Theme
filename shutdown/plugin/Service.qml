@@ -5,7 +5,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
 
-// Plays the vortex over Omarchy's shutdown screen, on every monitor.
+// Plays the vortex on every monitor, around the logo of Omarchy's shutdown screen.
 //
 // Omarchy maps a layer named omarchy-shutdown when a shutdown or restart
 // begins; that is the cue. The effect ends transparent, which leaves that screen
@@ -22,6 +22,30 @@ Item {
   property bool released: false
   property bool previewing: false
   property real t: 0
+
+  // The logo's size on a screen. Omarchy's shutdown screen and Plymouth show its
+  // 180 pixels at the same size; this follows ShutdownCover.qml's imageUnitFor.
+  function logoSize(monitor, screen) {
+    const info = monitor ? monitor.lastIpcObject : null
+    const dpr = screen.devicePixelRatio > 0 ? screen.devicePixelRatio : 1
+    const w = info && info.width > 0 ? info.width : Math.round(screen.width * dpr)
+    const h = info && info.height > 0 ? info.height : Math.round(screen.height * dpr)
+    const device = plymouthScale(w, h, info ? info.physicalWidth || 0 : 0, info ? info.physicalHeight || 0 : 0)
+    const fit = Math.max(w / device / 3840, h / device / 2160)
+    return 180 * (fit <= 1 ? 1 : Math.ceil(fit)) * device / (monitor && monitor.scale > 0 ? monitor.scale : dpr)
+  }
+
+  function plymouthScale(w, h, mmW, mmH) {
+    if (!(w > 0 && h > 0 && mmW > 0 && mmH > 0)) return 1
+    if ((mmW === 160 && (mmH === 90 || mmH === 100)) || (mmW === 16 && (mmH === 9 || mmH === 10))) return 1
+    if (Math.floor(254 * w / (10 * mmW + 10)) <= 96 || Math.floor(254 * h / (10 * mmH + 10)) <= 96) {
+      const big = Math.max(w, h), small = Math.min(w, h)
+      if (big / small === 1.5) return big > 1799 && small > 1199 ? 2 : 1
+      return big > 2879 && small > 1619 ? 2 : 1
+    }
+    const inches = Math.hypot(mmW, mmH) / 25.4
+    return Math.hypot(w, h) / inches / (inches < 20 ? 135 : 110) > 1.625 ? 2 : 1
+  }
 
   function begin() {
     if (phase !== "idle" || !wanted || Style.reduceMotion || preload.status !== Image.Ready) return
@@ -158,6 +182,7 @@ Item {
         anchors.fill: parent
         picture: root.picture
         t: root.t
+        logoSize: root.logoSize(Hyprland.monitorFor(modelData), modelData)
         opacity: Math.min(1, root.t / 0.05)
       }
     }

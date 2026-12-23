@@ -21,7 +21,7 @@ esac
 for c in omarchy-shell omarchy-plugin-enable setpriv systemd-inhibit gdbus; do
   command -v "$c" >/dev/null || { echo "Missing: $c (this needs Omarchy 4)" >&2; exit 1; }
 done
-for f in manifest.json Service.qml Vortex.qml vortex.frag.qsb; do
+for f in manifest.json Service.qml Vortex.qml vortex.frag.qsb logo.png; do
   [[ -f $here/plugin/$f ]] || { echo "Incomplete download: shutdown/plugin/$f is missing." >&2; exit 1; }
 done
 omarchy-shell shell ping >/dev/null 2>&1 || { echo "The Omarchy shell is not running (run this from your desktop session)." >&2; exit 1; }
@@ -29,7 +29,7 @@ omarchy-shell shell ping >/dev/null 2>&1 || { echo "The Omarchy shell is not run
 update=false
 [[ -f $dest/manifest.json ]] && update=true
 mkdir -p "$dest"
-install -m 644 "$here"/plugin/{Vortex.qml,vortex.frag.qsb,Service.qml,manifest.json} "$dest/"
+install -m 644 "$here"/plugin/{logo.png,Vortex.qml,vortex.frag.qsb,Service.qml,manifest.json} "$dest/"
 
 if $update; then
   omarchy-shell shell reloadPlugins >/dev/null

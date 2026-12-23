@@ -3,7 +3,7 @@
 
   tools/render-sounds.py [DIR]     write startup.ogg and shutdown.ogg (default: sounds/)
 
-startup.ogg follows the intro video: the neon stroke, the outlines, the pencil
+startup.ogg follows the intro video: the neon blocks, the outlines, the pencil
 hatching and the closing sheen. shutdown.ogg follows the shutdown animation
 (shutdown/): a rising, spinning pull, the collapse, and one dying chord.
 """
@@ -111,7 +111,7 @@ def save(mix, path, peak):
 
 def startup(path):
     mix = np.zeros((int(7.0 * SR), 2))
-    w = whoosh(1.15, 260, 3800)                                    # the neon stroke
+    w = whoosh(1.15, 260, 3800)                                    # the neon blocks fly in
     for k, p in enumerate(np.linspace(-.8, .8, 5)):
         i = np.zeros(len(w)); a, b = k * len(w) // 5, (k + 1) * len(w) // 5
         i[a:b] = 1

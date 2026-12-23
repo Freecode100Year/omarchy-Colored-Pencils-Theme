@@ -17,7 +17,7 @@ Qué hay en este repositorio:
 | **Colored Pencils** | El tema: paleta, ocho fondos con vídeos de introducción, estilo del shell | `colors.toml`, `backgrounds/`, `shell.*.toml` |
 | **Colored Pencils Night** | Variante oscura: los mismos dibujos sobre papel índigo profundo | `variants/colored-pencils-night/` |
 | **Salvapantallas** | El dibujo del dron con reloj, tiempo y controles de música | `screensaver/` |
-| **Animación de apagado** | Un vórtice de iones se traga el fondo al apagar o reiniciar | `shutdown/` |
+| **Animación de apagado** | Un vórtice cuadrado de iones arrastra el fondo al logotipo de Omarchy al apagar o reiniciar | `shutdown/` |
 | **Sonidos** | Un sonido de inicio al compás de la introducción y otro de apagado | `sounds/` |
 | **Extras** | Colores a juego para fzf, lazygit, tmux y bat | `extras/` |
 
@@ -87,7 +87,7 @@ Aparece en el selector de temas como **Colored Pencils Night**, junto a Colored 
 
 ![La introducción, clara y de noche](screenshots/intro.jpg)
 
-Al iniciar sesión, y al elegir el tema o uno de sus fondos, el fondo se dibuja solo: un trazo de neón cruza el papel vacío, los contornos se esbozan a partir de él, el rayado a lápiz añade el color y un último destello deja el fondo terminado. Cada fondo tiene el suyo en ambas variantes: 5,6 segundos a 60 fps, en `backgrounds/intros/`.
+Al iniciar sesión, y al elegir el tema o uno de sus fondos, el fondo se dibuja solo a partir del logotipo cuadrado de Omarchy: bloques de neón llegan volando y lo construyen en el centro del papel vacío, se enciende y lanza ondas de choque cuadradas con su propia forma, los contornos se esbozan tras ellas, el rayado a lápiz añade el color y un último destello cuadrado deja el fondo terminado. Cada fondo tiene el suyo en ambas variantes: 5,6 segundos a 60 fps, en `backgrounds/intros/`.
 
 Vienen con el tema; no hay que instalar nada. `omarchy theme bg intro disable` desactiva las introducciones de todos los temas. `tools/render-intros.py` los genera a partir de los fondos.
 
@@ -95,7 +95,7 @@ Vienen con el tema; no hay que instalar nada. `omarchy theme bg intro disable` d
 
 ![La animación de apagado, clara y de noche](screenshots/shutdown.jpg)
 
-No es la introducción al revés, sino un efecto propio: al apagar o reiniciar, el dibujo se desgarra, un vórtice de iones lo arrastra, se parte en dos brazos espirales y se colapsa en un punto. Un destello, dos ondas de choque de neón, y solo queda el logotipo de Omarchy. Dura tres segundos; el equipo espera al último fotograma y luego se apaga.
+No es la introducción al revés, sino un efecto propio: al apagar o reiniciar, un vórtice cuadrado de iones se abre alrededor del logotipo de Omarchy; el dibujo se desgarra, se rompe en los mismos bloques del logotipo y este se lo traga. Un destello, dos ondas de choque de neón con la forma del logotipo, y solo queda él. En ambas animaciones está exactamente donde lo muestra la pantalla de apagado de Omarchy, y con el mismo tamaño. Dura tres segundos; el equipo espera al último fotograma y luego se apaga.
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/shutdown/install.sh
@@ -108,7 +108,7 @@ Es un complemento opcional del shell de Omarchy, dibujado en directo a partir de
 
 ## Sonidos de inicio y apagado
 
-Un par de sonidos opcionales, sintetizados para este tema por `tools/render-sounds.py`. El de inicio sigue la introducción al iniciar sesión: el soplo del trazo de neón, notas pulsadas para los contornos, el roce del lápiz y campanas en el destello final. El de apagado sigue la animación de apagado: una succión que gira cada vez más rápido, el colapso y un acorde que se extingue. También funciona sin la animación, y suena al apagar o reiniciar, no al cerrar sesión.
+Un par de sonidos opcionales, sintetizados para este tema por `tools/render-sounds.py`. El de inicio sigue la introducción al iniciar sesión: el soplo de los bloques de neón, notas pulsadas para los contornos, el roce del lápiz y campanas en el destello final. El de apagado sigue la animación de apagado: una succión que gira cada vez más rápido, el colapso y un acorde que se extingue. También funciona sin la animación, y suena al apagar o reiniciar, no al cerrar sesión.
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/sounds/install.sh
@@ -216,7 +216,7 @@ Cada script de instalación comprueba lo que necesita antes de cambiar nada, hac
 
 ## Fondos de pantalla
 
-Los ocho fondos de 2560×1600 los generó el autor con IA y se redimensionaron según el contenido para llenar pantallas 16:10 sin recortar ni aplastar el dibujo ni sus letras. Se cambian con Super + Ctrl + Espacio.
+Los ocho fondos de 2560×1600 los generó el autor con IA y se redimensionaron según el contenido para llenar pantallas 16:10 sin recortar ni aplastar el dibujo ni sus letras. El dron cyberpunk, `1-ion-drone-sketch.jpg`, es el predeterminado. Se cambian con Super + Ctrl + Espacio.
 
 | | Colored Pencils | Colored Pencils Night | Ideal para |
 |---|---|---|---|

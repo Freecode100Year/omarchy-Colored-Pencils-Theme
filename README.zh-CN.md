@@ -17,7 +17,7 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 | **Colored Pencils** | 主题本体：配色、八张壁纸（带开场动画）、外壳样式 | `colors.toml`、`backgrounds/`、`shell.*.toml` |
 | **Colored Pencils Night** | 夜色版：同样的画，画在深靛蓝纸上 | `variants/colored-pencils-night/` |
 | **屏保** | 无人机插画屏保，带时钟、天气和音乐控制 | `screensaver/` |
-| **关机动画** | 关机或重启时，壁纸被卷进离子漩涡 | `shutdown/` |
+| **关机动画** | 关机或重启时，壁纸被方形离子漩涡吸进 Omarchy 徽标 | `shutdown/` |
 | **音效** | 与开场动画同步的开机音效，以及关机音效 | `sounds/` |
 | **扩展配色** | fzf、lazygit、tmux、bat 的配套颜色 | `extras/` |
 
@@ -87,7 +87,7 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 ![开场动画，浅色与夜色](screenshots/intro.jpg)
 
-登录时，以及切换到本主题或换壁纸时，壁纸会自己画出来：一道霓虹笔迹划过空白画纸，轮廓线从笔迹两侧勾出，彩铅排线铺上颜色，最后一道光扫过，定格成壁纸。两个版本的每张壁纸都有自己的动画，5.6 秒、60 帧，放在 `backgrounds/intros/`。
+登录时，以及切换到本主题或换壁纸时，壁纸会从 Omarchy 的方形徽标里画出来：霓虹像素块飞入，在空白画纸正中拼成徽标；徽标点亮，放出一圈圈徽标形状的方形冲击波，轮廓线跟着波前勾出，彩铅排线铺上颜色，最后一道方形的光向外扫过，定格成壁纸。两个版本的每张壁纸都有自己的动画，5.6 秒、60 帧，放在 `backgrounds/intros/`。
 
 动画随主题自带，不用另外安装。`omarchy theme bg intro disable` 可以关掉所有主题的开场动画。`tools/render-intros.py` 负责从壁纸渲染它们。
 
@@ -95,7 +95,7 @@ omarchy theme install https://github.com/Freecode100Year/omarchy-Colored-Pencils
 
 ![关机动画，浅色与夜色](screenshots/shutdown.jpg)
 
-它不是开场动画的倒放，而是另一套效果：关机或重启时，整张画被撕下来卷进离子漩涡，裂成两条旋臂，塌缩成一点；一道闪光、两圈霓虹冲击波过后，只剩 Omarchy 的徽标。全程三秒，电脑会等最后一帧播完再断电。
+它不是开场动画的倒放，而是另一套效果：关机或重启时，方形离子漩涡围着 Omarchy 徽标转起来，整张画被撕下，碎成和徽标一样的像素块，被徽标吞掉；一道闪光、两圈徽标形状的霓虹冲击波过后，只剩徽标。两段动画里的徽标，位置和大小都与 Omarchy 自己的关机画面完全重合。全程三秒，电脑会等最后一帧播完再断电。
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/shutdown/install.sh
@@ -108,7 +108,7 @@ omarchy plugin disable colored-pencils.shutdown     # 关掉（enable 重新打�
 
 ## 开机与关机音效
 
-可选安装的一对音效，由 `tools/render-sounds.py` 为本主题合成。开机音效在登录时跟着开场动画走：霓虹笔划过的风声、勾线时的拨弦、铅笔的沙沙声，扫光时响起钟声。关机音效跟着关机动画走：越转越急的吸入声、塌缩的一击，最后一个和弦慢慢消失；没装关机动画也能用，只在关机或重启时播放，注销时不播。
+可选安装的一对音效，由 `tools/render-sounds.py` 为本主题合成。开机音效在登录时跟着开场动画走：霓虹像素块飞入的风声、勾线时的拨弦、铅笔的沙沙声，扫光时响起钟声。关机音效跟着关机动画走：越转越急的吸入声、塌缩的一击，最后一个和弦慢慢消失；没装关机动画也能用，只在关机或重启时播放，注销时不播。
 
 ```bash
 ~/.config/omarchy/themes/colored-pencils-theme/sounds/install.sh
@@ -216,7 +216,7 @@ colored-pencils-screensaver uninstall          # 彻底卸载
 
 ## 壁纸
 
-八张 2560×1600 壁纸都由作者用 AI 生成，再按内容感知方式缩放到 16:10 屏幕铺满，画面和文字都不裁切、不压扁。用 Super + Ctrl + Space 切换。
+八张 2560×1600 壁纸都由作者用 AI 生成，再按内容感知方式缩放到 16:10 屏幕铺满，画面和文字都不裁切、不压扁。默认使用赛博朋克无人机 `1-ion-drone-sketch.jpg`。用 Super + Ctrl + Space 切换。
 
 | | Colored Pencils | Colored Pencils Night | 推荐场景 |
 |---|---|---|---|
