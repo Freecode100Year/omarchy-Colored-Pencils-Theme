@@ -116,11 +116,12 @@ omarchy plugin disable colored-pencils.shutdown     # 关掉（enable 重新打�
 colored-pencils-sounds play startup    # 现在就听
 colored-pencils-sounds play shutdown
 colored-pencils-sounds volume 40       # 0 到 100，默认 60
+colored-pencils-sounds minimum 50      # 输出音量低于此值时，播放期间临时抬高（默认 50，0 为不抬）
 colored-pencils-sounds always on       # 用其他主题时也播放
 colored-pencils-sounds disable         # 两个都关掉
 ```
 
-只有正在使用 Colored Pencils 或 Colored Pencils Night 时才会播放；电脑静音时不出声。`sounds/uninstall.sh` 可以卸载。
+只有正在使用 Colored Pencils 或 Colored Pencils Night 时才会播放；电脑静音时不出声。扬声器和耳机的音量是分开记的；如果当前输出音量太低，播放时会临时抬到下限，播完恢复原样。`sounds/uninstall.sh` 可以卸载。
 
 ## 扩展配色：fzf、lazygit、tmux、bat
 

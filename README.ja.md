@@ -116,11 +116,12 @@ omarchy plugin disable colored-pencils.shutdown     # オフにする（enable �
 colored-pencils-sounds play startup    # 今すぐ聴く
 colored-pencils-sounds play shutdown
 colored-pencils-sounds volume 40       # 0〜100、既定は 60
+colored-pencils-sounds minimum 50      # 出力音量がこれより低いとき、再生中だけ上げる（既定は 50、0 で無効）
 colored-pencils-sounds always on       # ほかのテーマでも鳴らす
 colored-pencils-sounds disable         # 両方オフにする
 ```
 
-Colored Pencils か Colored Pencils Night を使っているときだけ鳴り、ミュート中は無音のままです。`sounds/uninstall.sh` で削除できます。
+Colored Pencils か Colored Pencils Night を使っているときだけ鳴り、ミュート中は無音のままです。スピーカーとヘッドホンの音量は別々に記憶されるため、出力が小さすぎるときは再生中だけ下限まで上げ、終わると元に戻します。`sounds/uninstall.sh` で削除できます。
 
 ## エクストラ：fzf、lazygit、tmux、bat
 

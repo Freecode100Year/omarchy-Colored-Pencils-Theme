@@ -116,11 +116,12 @@ An optional pair of sounds, synthesized for this theme by `tools/render-sounds.p
 colored-pencils-sounds play startup    # hear it now
 colored-pencils-sounds play shutdown
 colored-pencils-sounds volume 40       # 0 to 100, default 60
+colored-pencils-sounds minimum 50      # raise a quieter output to this while they play (default 50, 0: never)
 colored-pencils-sounds always on       # also with other themes
 colored-pencils-sounds disable         # switch both off
 ```
 
-They play only while Colored Pencils or Colored Pencils Night is in use, and a muted computer stays silent. `sounds/uninstall.sh` removes them.
+They play only while Colored Pencils or Colored Pencils Night is in use, and a muted computer stays silent. Speakers and headphones each keep their own volume, so an output left very low is raised to the minimum while a sound plays, and then set back. `sounds/uninstall.sh` removes them.
 
 ## Extras: fzf, lazygit, tmux, bat
 

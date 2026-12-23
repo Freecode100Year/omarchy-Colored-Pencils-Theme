@@ -159,7 +159,7 @@ Item {
       return "ok"
     }
     function status(): string {
-      return JSON.stringify({ wanted: root.wanted, picture: String(root.picture), ready: preload.status === Image.Ready, phase: root.phase, lock: lock.running, t: root.t })
+      return JSON.stringify({ wanted: root.wanted, picture: String(root.picture), ready: preload.status === Image.Ready, phase: root.phase, lock: lock.running, t: root.t, code: String(Qt.resolvedUrl("Service.qml")) })
     }
   }
 

@@ -116,11 +116,12 @@ Un par de sonidos opcionales, sintetizados para este tema por `tools/render-soun
 colored-pencils-sounds play startup    # escucharlo ahora
 colored-pencils-sounds play shutdown
 colored-pencils-sounds volume 40       # de 0 a 100, por defecto 60
+colored-pencils-sounds minimum 50      # sube hasta aquí una salida más baja mientras suenan (por defecto 50, 0: nunca)
 colored-pencils-sounds always on       # también con otros temas
 colored-pencils-sounds disable         # desactivar ambos
 ```
 
-Solo suenan mientras se usa Colored Pencils o Colored Pencils Night, y un equipo silenciado sigue en silencio. `sounds/uninstall.sh` los elimina.
+Solo suenan mientras se usa Colored Pencils o Colored Pencils Night, y un equipo silenciado sigue en silencio. Los altavoces y los auriculares guardan cada uno su volumen: una salida demasiado baja sube al mínimo mientras suena y luego vuelve a su valor. `sounds/uninstall.sh` los elimina.
 
 ## Extras: fzf, lazygit, tmux, bat
 
